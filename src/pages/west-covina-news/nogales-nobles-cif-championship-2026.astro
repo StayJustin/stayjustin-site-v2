@@ -1,0 +1,98 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+
+const title = "Nogales Falls Short of CIF Title, but Nobles Finish a Season to Be Proud Of | StayJustIn";
+const description = "Nogales High School finished 13-1 after a hard-fought 42-21 loss to Dos Pueblos in the 2026 CIF-SS Division 10 football championship. Photos, video and a personal reflection from alumnus Justin Harvey.";
+const media = {
+  cheer: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/97700b98-87fa-446f-9512-0e496729e366.jpg",
+  scoreboard: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/9db62491-72c2-4271-bfa5-4d0960692d93.jpg",
+  cookout: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/a4cd44c7-e82c-4ff3-8f95-44079f909053.jpg",
+  sideline: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/78b4c49b-e76b-46d3-a14e-82a9574e7369.jpg",
+  stadium: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/e3d26dcc-1581-43c2-b23b-35bb9e0ce4da.jpg",
+  video: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/4bd85486-48a3-4ff3-83dd-0cf93e5ef003.mp4"
+};
+---
+<MainLayout title={title} description={description} canonical="https://www.stayjustin.com/west-covina-news/nogales-nobles-cif-championship-2026/">
+  <article class="nobles-story">
+    <div class="story-wrap">
+      <p class="page-kicker">Community Sports · CIF Southern Section · November 29, 2026</p>
+      <h1>Nogales Falls Short of CIF Title, but Nobles Finish a Season to Be Proud Of</h1>
+      <ArticleMetadata category="High School Football" published="November 29, 2026" author="Justin Harvey · Nogales High School Class of 2003" />
+      <p class="dek">The Nobles' unbeaten run ended in the Division 10 championship game, but their fight back from a 21-point deficit gave the community a season to remember.</p>
+      <figure class="hero-photo">
+        <img src={media.stadium} alt="Players and spectators under the lights at Scott O'Leary Stadium during the CIF championship game" width="1536" height="1152" fetchpriority="high" />
+        <figcaption>Championship night at Scott O'Leary Stadium in Goleta. Photo: Justin Harvey / StayJustIn.</figcaption>
+      </figure>
+
+      <p>The Nogales Nobles came into the CIF championship game unbeaten, and for much of Saturday night, they showed the fight that carried them there.</p>
+      <p>After falling behind by three touchdowns in the third quarter, the Nobles battled back within seven and put pressure on Dos Pueblos heading into the fourth. But the Chargers answered, pulling away for a 42-21 victory and the CIF Southern Section Division 10 title in Goleta.</p>
+      <p><strong>Nogales finishes the season 13-1</strong>, with a championship appearance and plenty for its players, coaches and supporters to be proud of.</p>
+
+      <h2>A strong start, then a tough stretch</h2>
+      <p>The Nobles set the tone early, using a long opening drive that ended with quarterback JoJo Venegas scoring on a one-yard run. Nogales led 7-0.</p>
+      <p>Dos Pueblos answered in the second quarter. Caeden Lee scored from one yard out to tie the game, and Grady Felix broke loose for a long touchdown run to put the Chargers ahead 14-7 at halftime.</p>
+      <p>In the third quarter, Lee scored again. On the ensuing kickoff, Blake Williams stripped the ball from the Nogales returner and took it back for another touchdown. Suddenly, Nogales trailed 28-7.</p>
+
+      <figure class="wide-photo">
+        <img src={media.sideline} alt="Nogales players and staff on the sideline during the championship football game" width="1536" height="1152" loading="lazy" />
+        <figcaption>The Nobles battled through the second half at Scott O'Leary Stadium. Photo: Justin Harvey / StayJustIn.</figcaption>
+      </figure>
+
+      <h2>But Nogales wasn't done</h2>
+      <p>Gatsbee Gumban took a screen pass from Venegas for a long touchdown, cutting the deficit to 28-14. The Nobles' defense then stopped Dos Pueblos on fourth down, giving the offense another chance.</p>
+      <p>Early in the fourth quarter, Venegas connected with Isaac Guzman for a three-yard touchdown. What had been a 21-point deficit was suddenly 28-21.</p>
+      <p>Dos Pueblos responded with a drive capped by Chase Johnson's 22-yard touchdown run. On Nogales' next possession, Patrick Sullivan intercepted a pass, setting up another short touchdown run by Lee that put the game out of reach.</p>
+      <p>The Chargers earned the title, 42-21. For Dos Pueblos, it was the program's first CIF-SS football championship.</p>
+
+      <div class="media-gallery" aria-label="Photos from championship night">
+        <figure>
+          <img src={media.cheer} alt="Nogales cheerleaders and supporters posing together at the stadium" width="1536" height="821" loading="lazy" />
+          <figcaption>Nobles spirit on the sidelines. Photo: Justin Harvey / StayJustIn.</figcaption>
+        </figure>
+        <figure>
+          <img src={media.scoreboard} alt="Scott O'Leary Stadium scoreboard during the third quarter" width="1536" height="1152" loading="lazy" />
+          <figcaption>The scoreboard during Saturday night's championship game. Photo: Justin Harvey / StayJustIn.</figcaption>
+        </figure>
+        <figure>
+          <img src={media.cookout} alt="Barbecue food being prepared on a large grill during the game-night gathering" width="1536" height="942" loading="lazy" />
+          <figcaption>Game-night food and community atmosphere. Photo: Justin Harvey / StayJustIn.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Video from championship night</h2>
+      <figure class="video-block">
+        <video controls playsinline preload="metadata" poster={media.stadium} aria-label="Short video from Nogales championship night">
+          <source src={media.video} type="video/mp4" />
+          Your browser does not support video playback. <a href={media.video}>Open the championship-night video.</a>
+        </video>
+        <figcaption>A short scene from the CIF championship game in Goleta. Video: Justin Harvey / StayJustIn.</figcaption>
+      </figure>
+
+      <h2>A season to remember</h2>
+      <p>As someone who played varsity football for Nogales and graduated in 2003, I know how much it means to put on that uniform and represent our school. This team gave Nobles fans a season to remember, winning 13 games and fighting all the way to the championship.</p>
+      <p>The title may have gone to Dos Pueblos, but these young men have every reason to hold their heads high. <strong>You're champions in my book.</strong></p>
+
+      <p class="sources"><strong>Game sources:</strong> <a href="https://www.maxpreps.com/ca/la-puente/nogales-nobles/football/" rel="noopener noreferrer" target="_blank">MaxPreps results</a> · <a href="https://www.noozhawk.com/dos-pueblos-football-captures-first-ever-cif-ss-title-with-42-21-win-over-nogales-in-d10-championship/" rel="noopener noreferrer" target="_blank">Noozhawk game report</a> · <a href="https://keyt.com/news/top-stories/2026/11/29/dos-pueblos-makes-program-history-by-winning-cif-ss-d10-championship/" rel="noopener noreferrer" target="_blank">KEYT game coverage</a>. Scoring details have been cross-checked against contemporary reports.</p>
+      <p class="signoff">Stay informed. Stay involved. StayJustIn.</p>
+    </div>
+  </article>
+</MainLayout>
+<style>
+.nobles-story { padding:clamp(1.3rem,4vw,3rem) 0 5rem; }
+.story-wrap {max-width:850px;margin:0 auto;padding:0 20px;}
+.nobles-story h1 {font-size:clamp(2rem,5vw,3.25rem);line-height:1.12;letter-spacing:-.035em;margin:.8rem 0 1.25rem;color:#132d46;}
+.nobles-story h2 {font-size:clamp(1.35rem,3vw,1.8rem);margin:2rem 0 .7rem;color:#132d46;}
+.nobles-story p {font-size:1.08rem;line-height:1.76;margin:0 0 1.15rem;}
+.nobles-story .dek {font-size:1.3rem;line-height:1.55;color:#4b5563;margin:0 0 1.6rem;}
+.nobles-story figure {margin:1.6rem 0;}
+.nobles-story figure img,.nobles-story video {width:100%;height:auto;display:block;border-radius:13px;background:#121b27;}
+.nobles-story figcaption {font-size:.83rem;color:#667085;line-height:1.5;padding:.6rem .15rem;}
+.media-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1.75rem 0;}
+.media-gallery figure {margin:0;}
+.media-gallery figure:first-child {grid-column:1/-1;}
+.video-block video {max-height:650px;}
+.nobles-story .sources {border-top:1px solid #dce2e8;padding-top:1rem;margin-top:2rem;font-size:.9rem;color:#4b5563;}
+.nobles-story .signoff {font-weight:700;color:#16496d;margin-top:2rem;}
+@media(max-width:650px){.media-gallery{grid-template-columns:1fr}.media-gallery figure:first-child{grid-column:auto}.nobles-story p{font-size:1rem}}
+</style>
