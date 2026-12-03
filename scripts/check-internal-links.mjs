@@ -63,7 +63,7 @@ function pageFileToRoute(filePath) {
 function routeMatchesAvailableRoute(route, availableRoutes) {
   if (availableRoutes.has(route)) return true;
 
-  // Treat Astro dynamic routes like /desk/issues/[slug]/ as valid for matching
+  // Treat Astro dynamic routes like /example/[slug]/ as valid for matching
   // concrete routes under the same folder.
   for (const availableRoute of availableRoutes) {
     if (!availableRoute.includes("[")) continue;
