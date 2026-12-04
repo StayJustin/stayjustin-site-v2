@@ -1,0 +1,49 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+
+const title = "West Covina is looking for its November 17 Council video. Could a GoPro or your DVR help?";
+const description = "The City says the meeting aired live but its vendor didn’t capture a replay. A councilmember described 15-minute GoPro clips. Did you save any of the broadcast?";
+const decemberMeeting = "https://westcovinaca.new.swagit.com/videos/411499";
+const novemberAgenda = "https://public.destinyhosted.com/93782/agenda/agenda.cfm?seq=855";
+const preview = "/city-hall/west-covina-november-17-2026-agenda-preview/";
+---
+
+<MainLayout title={`${title} | StayJustIn`} description={description} canonical="https://www.stayjustin.com/city-hall/november-17-2026-council-recording/">
+  <article class="section">
+    <div class="container recording-story">
+      <header>
+        <p class="page-kicker">City Hall</p>
+        <h1>{title}</h1>
+        <ArticleMetadata category="Council follow-up" published="December 4, 2026" author="Justin Harvey" />
+      </header>
+
+      <p class="lead">West Covina’s November 17 City Council meeting aired live on cable and YouTube, but the City’s broadcast vendor didn’t capture a recording, IT Manager Will Trujillo told StayJustIn. At the December 3 reorganization meeting, the mayor pointed to another possible source in the room — Councilmember Gutierrez’s GoPro.</p>
+
+      <p>The next date for residents is <strong>Tuesday, December 15, at 7 p.m.</strong> in the Council Chambers at City Hall, 1444 W. Garvey Avenue South. Assistant City Clerk Lisa Sherrick said the November 17 minutes are expected on that agenda for approval. Her clarification corrected the December 3 date in IT’s earlier reply. See the <a href="https://www.westcovina.gov/Calendar.aspx?EID=745">City’s December 15 meeting listing</a>.</p>
+
+      <h2>What happened to the City’s recording?</h2>
+      <p>On November 30, Trujillo said City IT opened a service ticket when the video was missing the morning after the meeting. He said Granicus spent about a week trying to retrieve it and told the City an internal communication breakdown had prevented the recording. On December 1, Trujillo said the City had no separate audio or locally saved recording and was working on an independent backup.</p>
+      <p>Two days later, the city manager told the Council that staff were still working with the vendor and would post a copy if they recovered one. The mayor then mentioned Gutierrez’s GoPro. Gutierrez said he and the city manager had discussed combining 15-minute segments into one video. How much of the meeting those clips cover is still an open question. <a href={`${decemberMeeting}?ts=191`}>Watch the exchange at 3:11–3:49 in the December 3 recording.</a></p>
+
+      <h2>Did you save all or part of the meeting?</h2>
+      <p>Trujillo said Spectrum does not keep a recording of the City’s government channel, but a subscriber with a Spectrum DVR or Cloud DVR could have recorded the live broadcast. Even a few minutes could help residents hear a question, an answer or a motion in the speaker’s own words.</p>
+      <p><strong>Please keep the original recording and contact StayJustIn privately.</strong> Tell us which part you have and what channel or device you recorded it on. You can start with a description. <a href="mailto:Justin@StayJustIn.com?subject=November%2017%20Council%20recording">Email Justin@StayJustIn.com.</a></p>
+
+      <h2>What the minutes can tell us</h2>
+      <p>Our <a href={preview}>November 17 preview</a> asked residents to watch two items. Item 3 was the first-quarter financial report and a proposed budget amendment. Item 7 asked the Council to authorize a $359,917.83 preliminary engineering agreement with Kimley-Horn for traffic-safety improvements. The <a href={novemberAgenda}>November 17 agenda, items 3 and 7</a>, gives staff’s recommendations. The minutes can establish what motions the Council acted on and how members voted.</p>
+      <p>The City’s <a href="https://public.destinyhosted.com/westcdocs/2026/CC/20261117_856/3274_Attachment%20No.%201%20-%20Quarterly%20Financial%20Report%20-%20FY26-27%20Q1_Revised.pdf#page=3">revised financial report, page 3, Table 4</a>, puts Fire at 95.0% and Police at 40.0% of their annual General Fund overtime budgets through September 30. We’ve <a href={`${preview}#overtime-correction`}>corrected the chart caption in our preview</a>.</p>
+      <p>StayJustIn requested the Granicus service ticket and the vendor’s written explanation from the City on December 4.</p>
+    </div>
+  </article>
+</MainLayout>
+
+<style>
+  .recording-story { max-width: 780px; }
+  .recording-story h1 { font-size: clamp(2rem, 5vw, 3.15rem); line-height: 1.1; margin: 0.6rem 0 1rem; }
+  .recording-story h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.25; margin: 2rem 0 0.65rem; }
+  .recording-story p { line-height: 1.65; }
+  .recording-story p:not(.page-kicker) { font-size: 1.08rem; margin-block: 0.75rem; }
+  .recording-story p.lead { font-size: 1.22rem; }
+  .recording-story a { text-decoration: underline; text-underline-offset: 0.15em; }
+</style>
