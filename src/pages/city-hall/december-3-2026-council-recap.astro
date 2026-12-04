@@ -1,0 +1,91 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+
+const title = "West Covina has a new mayor. Here’s what the Council set in motion on Dec. 3";
+const description = "Ollie Cantos became mayor, Rosario Diaz became mayor pro tem, and Fred Sykes took the District 5 seat. Here’s what happened and what comes next for Fire Station 1, street sweeping, and a proposed forensic audit.";
+const recording = "https://westcovinaca.new.swagit.com/videos/411499";
+const packet = "https://public.destinyhosted.com/westcdocs/2026/CC/20261205_892/AGENDApacket_12-03-26_0740_891.pdf";
+const agendas = "https://www.westcovina.gov/193/Current-Meetings-Agendas";
+
+const otherVotes = [
+  { issue: "Municipal health department", vote: "3–2", time: "2:27:36", next: "Consider ending the project and reviewing contract closeout and spending." },
+  { issue: "Sportsplex", vote: "5–0", time: "3:06:37", next: "Bring back a draft request for proposals for an operator, with continued City ownership as the proposed approach." },
+  { issue: "Audit Committee", vote: "5–0", time: "3:38:17", next: "Discuss changes to the City’s Audit Committee." },
+  { issue: "Chamber of Commerce", vote: "4–1", time: "3:53:37", next: "Consider City support for Chamber operations." },
+  { issue: "Large contracts", vote: "5–0", time: "4:01:26", next: "Review active agreements worth at least $1 million over the full contract term." },
+  { issue: "Department heads", vote: "3–2", time: "4:07:21", next: "Consider amending the City code on Council confirmation of department-head appointments or promotions." },
+  { issue: "City-supported events", vote: "3–2", time: "4:20:00", next: "Consider Council review for events expected to use at least $15,000 in City funds and resources." },
+  { issue: "Public records", vote: "5–0", time: "4:25:03", next: "Consider a searchable public records request portal." },
+  { issue: "City support for nonprofits", vote: "3–2", time: "4:31:40", next: "Consider restrictions on City support for certain nonprofits with executive-board ties to City officials or their families." },
+];
+---
+
+<MainLayout
+  title={`${title} | StayJustIn`}
+  description={description}
+  canonical="https://www.stayjustin.com/city-hall/december-3-2026-council-recap/"
+>
+  <section class="section">
+    <div class="container">
+      <article class="recap">
+        <p class="page-kicker">City Hall · December 3 Special Meeting</p>
+        <h1>{title}</h1>
+        <ArticleMetadata category="Council recap" published="December 4, 2026" />
+        <p class="lead">Ollie Cantos became mayor, Rosario Diaz became mayor pro tem, and Fred Sykes took the District 5 seat on Thursday. The new Council then voted to bring back proposals on the City Yard sale, street sweeping, and a possible request for a state forensic audit.</p>
+
+        <h2>What changed Thursday night</h2>
+        <p>The Council voted 5–0 to adopt Resolution 2026-109 declaring the November 3 election results. Letty Lopez-Viado and Cantos returned as councilmembers for Districts 2 and 4, respectively. Sykes took the District 5 seat previously held by Tony Wu.</p>
+        <p>Cantos moved from mayor pro tem into the mayor’s role under the City’s succession rules. Diaz, who represents District 3, became mayor pro tem. Lopez-Viado continues to represent District 2 after serving as mayor. See the <a href={`${packet}#page=27`}>succession staff report, packet pages 27–28</a>, the <a href="https://results.lavote.gov/text-results/4348">county election results</a>, and the <a href={recording}>meeting recording</a> at 34:32 for the election resolution and 1:42:54 for the mayoral oath.</p>
+
+        <h2>Three decisions to watch</h2>
+        <p>Each of these 5–0 votes placed a proposal on a future agenda. The Council will consider the underlying decisions when the items return.</p>
+
+        <h3>City Yard and Fire Station 1</h3>
+        <p>The Council agreed to bring back a proposal to end the City Yard sale process, drop the proposed Fire Station 1 move to City Hall green space, and explore rebuilding the station on its existing site. The motion added input from the fire chief and firefighters association. Watch for what the City proposes to do with its <a href="/development/west-covina-city-yard-brandywine-project/">Brandywine negotiating agreement</a> and how it would keep fire service operating during construction. See the <a href={recording}>recording</a> at 2:47:48 for the proposal and 3:04:19 for the amendment and vote.</p>
+
+        <h3>Street sweeping and parking</h3>
+        <p>The Council agreed to bring back a review of the Nationwide contract, route and frequency options, and the four-hour parking restrictions. A resident committee and a February town hall were proposed. January 19 or later came up as a timeframe for staff to be ready. Residents should watch for a posted date.</p>
+        <p>For now, the City says sweeping continues and street-sweeping parking warnings and citations are temporarily suspended. See the <a href="https://www.westcovina.gov/517/Street-Sweeping">City’s street-sweeping notice</a> and the <a href={recording}>recording</a> at 3:19:13 and 3:31:34.</p>
+
+        <h3>Proposed state forensic audit request</h3>
+        <p>The Council directed staff to prepare a December 15 action item on whether to send a letter to Assemblymember Blanca Rubio and State Senator Susan Rubio seeking a forensic audit through the Joint Legislative Audit Committee. The proposed scope includes contracts, restricted funds, overtime, and special events. The December 3 vote put the letter up for consideration. A state audit would require further action. See the <a href={recording}>recording</a> at 3:40:47 and 3:53:08.</p>
+
+        <h2>What’s coming up</h2>
+        <ul>
+          <li><strong>December 8 Planning Commission.</strong> Canceled. See the <a href="https://www.westcovina.gov/DocumentCenter/View/3507">City’s cancellation notice</a>.</li>
+          <li><strong>December 15 City Council, 7 p.m.</strong> The December 3 agenda lists this as the tentative next regular Council meeting. Check the posted packet for the proposed audit letter and the rest of the agenda.</li>
+          <li><strong>December 22 Planning Commission, 7 p.m.</strong> The City lists this as the next regular Planning Commission meeting. Check the agenda for individual projects before planning to attend.</li>
+        </ul>
+        <p>Meetings are held in the Council Chambers at City Hall, 1444 W. Garvey Ave. S. Residents can check the <a href={agendas}>official agendas</a> for dates and <a href="https://www.westcovina.gov/188/Agendas-Meetings">City instructions for public comment</a>.</p>
+
+        <h2>Other items headed to future agendas</h2>
+        <div class="table-wrap" role="region" aria-label="Other Council requests and votes" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Issue</th><th scope="col">Vote</th><th scope="col">What comes back</th><th scope="col">Video time</th></tr></thead>
+            <tbody>
+              {otherVotes.map(({ issue, vote, next, time }) => (
+                <tr><th scope="row">{issue}</th><td>{vote}</td><td>{next}</td><td>{time}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Video times refer to the <a href={recording}>City’s December 3 recording</a>. For the original staff reports and meeting order, see the <a href={packet}>December 3 agenda packet</a>.</p>
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .recap { max-width: 900px; margin-inline: auto; }
+  .recap .lead { font-size: 1.15rem; }
+  .recap h2 { margin: 2.25rem 0 0.75rem; }
+  .recap h3 { margin: 1.25rem 0 0.5rem; }
+  .recap p, .recap li { line-height: 1.65; }
+  .recap a { text-decoration: underline; text-underline-offset: 0.15em; }
+  .table-wrap { overflow-x: auto; margin-block: 1rem; }
+  table { border-collapse: collapse; width: 100%; text-align: left; }
+  td, th { padding: 0.65rem; border-bottom: 1px solid #d1d5db; vertical-align: top; }
+  td:nth-child(2), td:last-child { white-space: nowrap; }
+  thead { background: #f0f4f8; color: #172b42; }
+</style>
