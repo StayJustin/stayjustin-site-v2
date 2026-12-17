@@ -1,505 +1,505 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import IssueCard from "../components/IssueCard.astro";
-import WhatToWatch from "../components/WhatToWatch.astro";
-import { featuredIssue, issues } from "../data/issues";
+import "../styles/home.css";
 ---
 
-<MainLayout
-  title="StayJustIn | West Covina News, Development & City Hall Updates"
-  description="StayJustIn explains West Covina development, City Hall decisions, public spending, parks, traffic, street sweeping, pets, and neighborhood issues in plain English."
-  canonical="https://www.stayjustin.com/"
->
-  <section class="news-hero">
-    <div class="container">
-      <span class="eyebrow">West Covina in simple terms</span>
-      <h1>What’s Happening in West Covina Right Now</h1>
-      <p>
-        Clear updates on development, City Hall, budgets, parks, public safety,
-        traffic, pets, and neighborhood issues — without the noise.
-      </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121c2e" />
+    <title>StayJustIn | West Covina News, Development &amp; City Hall Updates</title>
+    <meta
+      name="description"
+      content="West Covina news, City Hall decisions, development, local events and city spending explained for residents by StayJustIn."
+    />
+    <link rel="canonical" href="https://www.stayjustin.com/" />
+    <link rel="icon" href="/favicon.svg" />
+    <script src="../scripts/home.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <div class="utility">
+      <div class="wrap">
+        <span>
+          <i></i> WEST COVINA, CALIFORNIA
+        </span>
+        <span>
+          <a href="/contact/">SEND A NEWS TIP</a>
+        </span>
+      </div>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="council-lead-title">
-    <div class="container">
-      <article style="border:2px solid #b98b32;border-radius:16px;padding:clamp(1.25rem,3vw,2rem);background:var(--surface,#fff);">
-        <p class="page-kicker">CITY COUNCIL RECAP · DECEMBER 4, 2026</p>
-        <h2 id="council-lead-title"><a href="/city-hall/december-3-2026-council-recap/">West Covina has a new mayor. Here’s what the Council set in motion on Dec. 3</a></h2>
-        <p>Meet the new council leadership and see what comes next for Fire Station 1, street sweeping, and a proposed state forensic audit.</p>
-        <a class="budget-front-link" href="/city-hall/december-3-2026-council-recap/">Read the recap and upcoming dates →</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="recording-follow-up-title">
-    <div class="container">
-      <article class="featured-card">
-        <p class="page-kicker">Council follow-up · December 4, 2026</p>
-        <h2 id="recording-follow-up-title"><a href="/city-hall/november-17-2026-council-recording/">Did you record West Covina’s November 17 Council meeting?</a></h2>
-        <p>City IT says the meeting aired live and its vendor missed the recording. A councilmember discussed joining 15-minute GoPro clips. A resident’s DVR could also hold a copy.</p>
-        <a class="read-more-link" href="/city-hall/november-17-2026-council-recording/">Read the story and contact Justin privately →</a>
-        <p><strong>Correction to our November 17 preview.</strong> Through September 30, Fire had spent 95.0% of its annual General Fund overtime budget and Police had spent 40.0%, according to the City’s revised table. <a href="/city-hall/west-covina-november-17-2026-agenda-preview/#overtime-correction">See the correction and the City’s figures.</a></p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="nogales-feature-title">
-    <div class="container">
-      <article class="budget-front-card" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem;align-items:center;">
-        <div class="budget-front-copy">
-          <p class="page-kicker">COMMUNITY SPORTS · NOVEMBER 29, 2026</p>
-          <h2 id="nogales-feature-title"><a href="/west-covina-news/nogales-nobles-cif-championship-2026/">Nogales Falls Short of CIF Title, but Nobles Finish a Season to Be Proud Of</a></h2>
-          <p>The Nobles finished 13-1 after a hard-fought 42-21 loss to Dos Pueblos in the CIF-SS Division 10 championship. Photos, video and a tribute from Nogales alumnus Justin Harvey.</p>
-          <a class="budget-front-link" href="/west-covina-news/nogales-nobles-cif-championship-2026/">Read the story, see the photos and watch the video →</a>
-        </div>
-        <a href="/west-covina-news/nogales-nobles-cif-championship-2026/" aria-label="Read the Nogales football championship story">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MXYHZPIxwwCXPrH7HWMx3fy0nQ/e3d26dcc-1581-43c2-b23b-35bb9e0ce4da.jpg" width="1536" height="1152" alt="Nogales Nobles football team on the field under the lights in Goleta" style="display:block;width:100%;height:auto;border-radius:12px;" fetchpriority="high" />
+    <header class="mast wrap">
+      <button id="find" aria-label="Search homepage">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 7 7" />
+        </svg>
+        Search
+      </button>
+      <div>
+        <a class="brand" href="#top" aria-label="StayJustIn home">
+          Stay<span>Just</span>In<span class="dot">.</span>
         </a>
-      </article>
-    </div>
-  </section>
-
-  <WhatToWatch />
-
-  <section class="section budget-front-feature" aria-labelledby="budget-front-title">
-    <div class="container">
-      <article class="budget-front-card">
-        <div class="budget-front-copy">
-          <p class="budget-front-date">UPDATED NOVEMBER 11, 2026 · BUDGET & ACCOUNTABILITY</p>
-          <h2 id="budget-front-title"><a href="/accountability/budget-spending/#adopted-budget-heading">West Covina's $148.4 Million Budget: What Residents Should Know</a></h2>
-          <p>The City Council adopted its FY 2026–27 budget in June. Our new review explains where the money is budgeted, why the General Fund's projected annual gain is just $107,896, and what staffing, insurance, and capital-project questions remain.</p>
-          <a class="budget-front-link" href="/accountability/budget-spending/#adopted-budget-heading">Read the budget breakdown and see the chart →</a>
-        </div>
-        <div class="budget-front-figures" aria-label="Budgeted citywide revenue 162.04 million dollars; expenditures 148.43 million dollars; projected General Fund annual gain 107,896 dollars">
-          <div><span>Expected revenue</span><strong>$162.04M</strong></div>
-          <div><span>Planned spending</span><strong>$148.43M</strong></div>
-          <div><span>General Fund annual gain</span><strong>$107,896</strong></div>
-          <small>Adopted projections, not actual year-end results. Source: Resolution 2026-44.</small>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section latest-coverage" aria-label="Latest resident updates">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <p class="page-kicker budget-coverage-date">UPDATED NOVEMBER 11, 2026</p>
-          <h2 class="section-title">Latest Updates Residents Should Know</h2>
-          <p class="section-sub">Time-sensitive public notices and follow-up reporting, with the latest Council recap featured above.</p>
-        </div>
+        <p>Independent. Local. Resident-focused.</p>
       </div>
-      <div class="story-grid">
-        <article class="story-card">
-          <span class="story-tag">Pets · Starts November 12</span>
-          <h3><a href="/community-pets/west-covina-spay-neuter-microchip-requirements/">County announces animal licensing enforcement in West Covina</a></h3>
-          <p>County officers plan to begin licensing checks in ZIP codes 91791 and 91792. Unlicensed pets may incur a $40 field enforcement fee in addition to other applicable charges. Check requirements and assistance options.</p>
-          <a class="read-more-link" href="/community-pets/west-covina-spay-neuter-microchip-requirements/">What pet owners need to know →</a>
-        </article>
-        <article class="story-card">
-          <span class="story-tag">Fire Station 3 · August agenda</span>
-          <h3><a href="/accountability/fire-station-3/">City proposed closing Fire Station 3 emergency repair action</a></h3>
-          <p>An August 18 agenda item recommended ending the rodent-remediation emergency and accepting contractor work for $130,720.85. The final vote and filed completion notice still need verification.</p>
-          <a class="read-more-link" href="/accountability/fire-station-3/">Read the documented proposal →</a>
-        </article>
-        <article class="story-card">
-          <span class="story-tag">Street Sweeping · Enforcement Suspended</span>
-          <h3><a href="/accountability/street-sweeping/">No street-sweeping warnings or citations during route review</a></h3>
-          <p>The city's current notice says sweeping continues, but parking warnings and citations remain suspended while schedules are reevaluated. A restart date has not been announced.</p>
-          <a class="read-more-link" href="/accountability/street-sweeping/">Read the current status →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="featured-section">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <h2 class="section-title">Featured Issue</h2>
-          <p class="section-sub">
-            The issue residents are asking about right now.
-          </p>
+      <a class="subscribe" href="https://stayjustin.substack.com/">
+        Get the newsletter
+      </a>
+    </header>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="wrap navlinks">
+        <a href="#top">Home</a>
+        <a href="#news">News</a>
+        <a href="#events">Events</a>
+        <a href="#community">Community</a>
+        <div class="wide">
+          <a href="#tracker">City Hall</a>
+          <a href="#money">Your Money</a>
+          <a href="#development">Development</a>
+          <a href="#issues">Accountability</a>
+          <a href="#voices">Voices</a>
+          <a href="#regional">Regional</a>
+          <a href="#california">California</a>
+          <a href="#support">Support</a>
         </div>
-        <a class="view-all" href="/accountability/">View Accountability</a>
+        <details>
+          <summary>More</summary>
+          <div>
+            <a href="#tracker">City Hall</a>
+            <a href="#money">Your Money</a>
+            <a href="#development">Development</a>
+            <a href="#issues">Accountability</a>
+            <a href="#voices">Voices</a>
+            <a href="#regional">Regional</a>
+            <a href="#california">California</a>
+            <a href="#support">Support</a>
+          </div>
+        </details>
       </div>
-
-      <IssueCard
-        title={featuredIssue.title}
-        emoji={featuredIssue.emoji}
-        status={featuredIssue.status}
-        statusLabel={featuredIssue.statusLabel}
-        summary={featuredIssue.summary}
-        href={featuredIssue.href}
-        lastUpdated={featuredIssue.lastUpdated}
-        featured
+    </nav>
+    <dialog>
+      <form method="dialog">
+        <label for="query">Search this homepage</label>
+        <button>Close</button>
+      </form>
+      <input
+        id="query"
+        type="search"
+        placeholder="Try street sweeping or Nogales"
       />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header clean-header">
+      <div id="results" aria-live="polite"></div>
+    </dialog>
+    <main class="wrap" id="content">
+      <section class="today" id="today">
         <div>
-          <h2 class="section-title">Active Issues</h2>
-          <p class="section-sub">
-            Living topics StayJustIn is tracking beyond a single article.
-          </p>
+          <h2>West Covina Today</h2>
+          <small data-date></small> · <small data-clock></small>
         </div>
-      </div>
-
-      <div class="story-grid">
-        {issues.map((issue) => (
-          <IssueCard
-            title={issue.title}
-            emoji={issue.emoji}
-            status={issue.status}
-            statusLabel={issue.statusLabel}
-            summary={issue.summary}
-            href={issue.href}
-            lastUpdated={issue.lastUpdated}
+        <div class="weatherlinks">
+          <a href="https://forecast.weather.gov/MapClick.php?lat=34.0686&amp;lon=-117.9390">
+            Weather &amp; alerts
+          </a>
+          <a href="https://www.airnow.gov/">Air quality</a>
+          <a href="https://www.westcovina.gov/Calendar.aspx" id="daily">
+            Today’s events
+          </a>
+        </div>
+        <a class="update" href="#events">
+          Community calendar
+        </a>
+      </section>
+      <div class="pair" id="news">
+        <article class="lead">
+          <img
+            src="/home/city-hall.jpg"
+            alt="West Covina City Hall"
+            width="1536"
+            height="1142"
+            fetchpriority="high"
           />
-        ))}
+          <div class="lead-copy">
+            <p class="kicker">
+              <span></span> TOP STORY · CITY HALL
+            </p>
+            <h1>
+              <a href="/city-hall/december-3-2026-council-recap/">
+                A new mayor.
+                <br />
+                What happens next?
+              </a>
+            </h1>
+            <p>
+              West Covina’s Council put Fire Station 1, street sweeping and a
+              proposed state forensic audit on its to-do list. Here’s what moved
+              forward and what still needs a vote.
+            </p>
+            <a
+              class="lead-link"
+              href="/city-hall/december-3-2026-council-recap/"
+            >
+              Read the Dec. 3 Council recap
+            </a>
+          </div>
+        </article>
+        <section class="section" id="local">
+          <div class="section-head">
+            <div>
+              <p class="kicker">THE LOCAL DESK</p>
+              <h2>Latest News</h2>
+            </div>
+            <a href="/west-covina-news/">All news</a>
+          </div>
+          <div class="news">
+            <article>
+              <p class="kicker">CITY HALL &amp; GOVERNMENT</p>
+              <h3>
+                <a href="/city-hall/november-17-2026-council-recording/">
+                  Did anyone save the Nov. 17 Council meeting?
+                </a>
+              </h3>
+              <p>
+                The City says the meeting aired live. StayJustIn is still
+                looking for a copy of the recording.
+              </p>
+            </article>
+            <article id="development">
+              <p class="kicker">DEVELOPMENT &amp; NEIGHBORHOODS</p>
+              <h3>
+                <a href="/development/del-norte-city-yard-combined-impact/">
+                  Two developments, one corridor
+                </a>
+              </h3>
+              <p>
+                What the Del Norte and City Yard proposals could mean for
+                neighborhoods along the same stretch.
+              </p>
+            </article>
+            <article>
+              <p class="kicker">ACCOUNTABILITY</p>
+              <h3>
+                <a href="/accountability/street-sweeping/">
+                  Weekly street sweeping in West Covina
+                </a>
+              </h3>
+              <p>
+                How the schedule and parking restrictions affect your block.
+              </p>
+            </article>
+          </div>
+        </section>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <h2 class="section-title">Del Norte Project Coverage</h2>
-          <p class="section-sub">
-            The main questions residents are asking after the 3-2 approval vote.
-          </p>
-        </div>
-        <a class="view-all" href="/development/">View Development</a>
+      <aside class="correction">
+        <p>
+          <strong>Correction to our November 17 preview.</strong> Through
+          September 30, Fire had spent 95.0% of its annual General Fund overtime
+          budget and Police had spent 40.0%, according to the City’s revised
+          table.{" "}
+          <a href="/city-hall/west-covina-november-17-2026-agenda-preview/#overtime-correction">
+            See the correction and the City’s figures.
+          </a>
+        </p>
+      </aside>
+      <div class="pair">
+        <section class="section" id="community">
+          <p class="kicker">SCHOOLS &amp; NEIGHBORS</p>
+          <h2>Good News, West Covina!</h2>
+          <figure>
+            <img
+              src="/home/nogales.jpg"
+              width="1200"
+              height="800"
+              alt="Aerial view of the Nogales Nobles football field and track"
+              loading="lazy"
+            />
+            <figcaption>
+              <a href="https://www.nogaleshs.org/apps/news/article/1586205">
+                Nogales High School · Stadium remodel, 2022
+              </a>
+            </figcaption>
+          </figure>
+          <article>
+            <p class="kicker">COMMUNITY SPORTS</p>
+            <h3>
+              <a href="/west-covina-news/nogales-nobles-cif-championship-2026/">
+                A season to be proud of at Nogales
+              </a>
+            </h3>
+            <p>
+              The Nobles’ run to the CIF championship, told by a Nogales alum.
+            </p>
+          </article>
+          <a class="under" href="/contact/">
+            Nominate a neighbor or volunteer
+          </a>
+        </section>
+        <section class="side" id="events">
+          <p class="kicker">THE COMMUNITY CALENDAR</p>
+          <h2>Around Town</h2>
+          <div class="event" data-end="2026-12-17T18:00:00-08:00">
+            <div class="stamp">
+              <span>DEC</span>
+              <b>17</b>
+            </div>
+            <div>
+              <h3>
+                <a href="https://www.westcovina.gov/Calendar.aspx?EID=864">
+                  District 4 community meeting
+                </a>
+              </h3>
+              <p>Thursday · 4–6 p.m. · Council Chambers</p>
+            </div>
+          </div>
+          <div class="event" data-end="2026-12-21T20:30:00-08:00">
+            <div class="stamp">
+              <span>DEC</span>
+              <b>21</b>
+            </div>
+            <div>
+              <h3>
+                <a href="https://www.westcovina.gov/Calendar.aspx?EID=863">
+                  District 1 Coffee with a Cop
+                </a>
+              </h3>
+              <p>Monday · 6–8:30 p.m. · 584 S. Sunset Ave.</p>
+            </div>
+          </div>
+          <p class="hint">Check the linked listings for changes.</p>
+          <a class="under" href="https://www.westcovina.gov/Calendar.aspx">
+            View the full city calendar
+          </a>
+          <a class="under submit" href="/contact/">
+            Submit an event
+          </a>
+        </section>
       </div>
-
-      <div class="story-grid">
-        <article class="story-card">
-          <span class="story-tag">Park Fees</span>
-          <h3>
-            <a href="/development/del-norte-park-fee/">
-              Where does the Del Norte park fee go?
-            </a>
-          </h3>
+      <div class="pair equal">
+        <section class="side" id="tracker">
+          <p class="kicker">ACCOUNTABILITY TRACKER</p>
+          <h2>City Hall Watch</h2>
+          <ul id="issues" class="linklist">
+            <li>
+              <a href="/development/del-norte-project-west-covina/">
+                Del Norte
+              </a>
+            </li>
+            <li>
+              <a href="/city-hall/athens-services-west-covina-trash-contract-rate-increases-2048/">
+                Athens Services
+              </a>
+            </li>
+            <li>
+              <a href="/development/west-covina-city-yard-brandywine/">
+                City Yard
+              </a>
+            </li>
+            <li>
+              <a href="/accountability/street-sweeping/">Street Sweeping</a>
+            </li>
+            <li>
+              <a href="/accountability/west-covina-high-risk-audit/">
+                State Audit &amp; Contract Oversight
+              </a>
+            </li>
+          </ul>
+          <a class="under" href="/accountability/">
+            Open the Accountability Hub
+          </a>
+        </section>
+        <section class="section money" id="money">
+          <p class="kicker">FOLLOW THE MONEY</p>
+          <h2>Your Money</h2>
           <p>
-            The Del Norte project will generate $961,350 
-            in park fees, but residents still don't know 
-            where the money will ultimately be spent. 
-            Future discussions could determine whether 
-            funds support Del Norte Park, Little League 
-            improvements, or other city park projects.
+            What the City budgets, what it spends and what residents get for it.
           </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Little League</span>
-          <h3>
-            <a href="/development/del-norte-field-debate/">
-              The Del Norte baseball field debate explained
+          <div class="moneylinks">
+            <a href="/accountability/budget-spending/">
+              City budget &amp; spending
             </a>
-          </h3>
-          <p>
-            The baseball field became one of the most debated parts of the project. Supporters say the City gains new park land and improvements, while Little League advocates question whether the replacement field will serve the same age groups as before.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Combined Impact</span>
-          <h3>
-            <a href="/development/del-norte-city-yard-combined-impact/">
-              373 homes, 1.2 miles apart: has West Covina studied the combined impact?
-            </a>
-          </h3>
-          <p>
-            Together, the Del Norte and City Yard proposals could add 373 housing units within roughly 1.2 miles of each other. Residents have asked whether the City has studied the combined impact on traffic, public safety, parks, and infrastructure.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Unanswered Questions</span>
-          <h3>
-            <a href="/development/del-norte-unanswered-questions/">
-              The Del Norte questions residents are still waiting on
-            </a>
-          </h3>
-          <p>
-            Even after approval, key questions remain about park maintenance costs, future traffic impacts, field usability, affordability, and how Del Norte may affect nearby neighborhoods over time.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section topics-section">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <h2 class="section-title">Development Watch</h2>
-          <p class="section-sub">
-            Major projects that could shape housing, traffic, public land, parks, and city costs.
-          </p>
-        </div>
-        <a class="view-all" href="/development/">View Development</a>
-      </div>
-
-      <div class="story-grid">
-        <article class="story-card">
-          <span class="story-tag">Del Norte</span>
-          <h3>
-            <a href="/development/del-norte-project-west-covina/">
-              Del Norte project approved
-            </a>
-          </h3>
-          <p>
-            The City approved 232 homes on the former Del Norte School site after months of debate. The project includes park land, park fees, and homebuyer assistance funding, but concerns remain over traffic, recreation, and long-term city obligations.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">City Yard</span>
-          <h3>
-            <a href="/development/west-covina-city-yard-brandywine/">
-              City Yard / Brandywine redevelopment explained
-            </a>
-          </h3>
-          <p>
-            Public land, possible relocation issues, housing plans,
-            and long-term city impacts.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <h2 class="section-title">Residents Are Talking About</h2>
-          <p class="section-sub">
-            Daily-life issues affecting parking, pets, bills, neighborhoods, and services.
-          </p>
-        </div>
-      </div>
-
-      <div class="story-grid">
-        <article class="story-card">
-          <span class="story-tag">Street Sweeping</span>
-          <h3>
-            <a href="/neighborhood-impact/west-covina-street-sweeping-parking-concerns/">
-              Why street sweeping has residents showing up to City Hall
-            </a>
-          </h3>
-          <p>
-            The city says street-sweeping warnings and citations are temporarily suspended during route reevaluation. Sweeping continues, and residents are awaiting final schedules and notice before enforcement restarts.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Community & Pets</span>
-          <h3>
-            <a href="/community-pets/west-covina-spay-neuter-microchip-requirements/">
-              New spay, neuter, and microchip rules explained
-            </a>
-          </h3>
-          <p>
-            LA County announced field animal licensing checks beginning November 12 in West Covina ZIP codes 91791 and 91792. Residents can review licensing, microchip, spay/neuter requirements, and potential $40 field enforcement fees.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Trash Rates</span>
-          <h3>
             <a href="/city-hall/athens-services-west-covina-trash-contract-rate-increases-2048/">
-              Athens Services contract, rate increases, and 2048 lock-in
+              Trash rates &amp; fees
             </a>
-          </h3>
-          <p>
-            How West Covina’s long-term trash agreement affects residents,
-            businesses, fees, and city leverage.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">City Manager</span>
-          <h3>
-            <a href="/city-hall/west-covina-city-manager-milan-mrakich/">
-              Milan Mrakich appointed permanent City Manager
+            <a href="/accountability/west-covina-high-risk-audit/">
+              City contracts &amp; oversight
             </a>
-          </h3>
-          <p>
-            The City Council appointed Milan Mrakich as West Covina's permanent City Manager. Supporters point to decades of public service experience, while others raised questions about qualifications, compensation, and the City's long-term direction.
-          </p>
-        </article>
+            <a href="/accountability/budget-spending/#adopted-budget-heading">
+              Budget tracker
+            </a>
+          </div>
+        </section>
       </div>
-    </div>
-  </section>
-
-  <section class="section unanswered-section">
-    <div class="container">
-      <div class="section-header clean-header">
+      <div class="pair equal" id="voices">
         <div>
-          <h2 class="section-title">Unanswered Questions</h2>
-          <p class="section-sub">
-            StayJustIn will keep tracking these until residents get clearer answers.
+          <section class="side callout">
+            <p class="kicker">FROM JUSTIN</p>
+            <h2>Community Voices</h2>
+            <p>
+              If there’s a question you want asked or something on your block
+              the City should hear about, send it my way. I’ll pass it along.
+            </p>
+            <a class="under" href="/contact/">
+              Send Justin a question or concern
+            </a>
+          </section>
+          <section class="side">
+            <p class="kicker">QUICK LINKS</p>
+            <h2>Resident Resources</h2>
+            <ul class="linklist">
+              <li>
+                <a href="https://www.westcovina.gov/">City services</a>
+              </li>
+              <li>
+                <a href="https://www.athensservices.com/your-city/west-covina/">
+                  Trash &amp; recycling
+                </a>
+              </li>
+              <li>
+                <a href="/accountability/street-sweeping/">Street sweeping</a>
+              </li>
+              <li>
+                <a href="https://www.westcovina.gov/183/Public-Records-Act-Requests">
+                  Request public records
+                </a>
+              </li>
+              <li>
+                <a href="/contact/">Submit a news tip</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <section class="section">
+          <p class="kicker">NEIGHBORHOOD HISTORY</p>
+          <h2>West Covina Proud</h2>
+          <figure>
+            <img
+              src="/home/galster.webp"
+              width="1024"
+              height="576"
+              alt="A bench beside the shaded trail at Galster Park"
+              loading="lazy"
+            />
+            <figcaption>
+              <a href="https://www.lameeklypodcast.com/episodesegments/galster-park-butcher">
+                Galster Park · Photo via L.A. Meekly
+              </a>
+            </figcaption>
+          </figure>
+          <h3>
+            <a href="https://www.westcovina.gov/DocumentCenter/View/2010/Galster-Park-Map-PDF">
+              Explore Galster Wilderness Park
+            </a>
+          </h3>
+          <p>
+            Find the nature center and trails on the city’s park map. Have an
+            old photo or a favorite memory of the park?
           </p>
+          <a class="under" href="/contact/">
+            Share your neighborhood story
+          </a>
+        </section>
+      </div>
+      <section class="section" id="regional">
+        <div class="section-head">
+          <div>
+            <p class="kicker">BEYOND CITY LIMITS</p>
+            <h2>Around the San Gabriel Valley</h2>
+          </div>
+          <a href="https://www.sgvtribune.com/local-news/">
+            More regional news · SGV Tribune
+          </a>
+        </div>
+        <div class="regional">
+          <article>
+            <p class="kicker">COVINA · DEVELOPMENT</p>
+            <h3>
+              <a href="https://covinaca.gov/bess-project/">
+                The Edna Place battery proposal was withdrawn
+              </a>
+            </h3>
+            <p>
+              Covina’s project is separate from West Covina’s questions about
+              battery storage and fire readiness.
+            </p>
+            <small>Source: City of Covina</small>
+          </article>
+          <article>
+            <p class="kicker">CLAREMONT · CITY CONTRACTS</p>
+            <h3>
+              <a href="https://claremontca.legistar.com/LegislationDetail.aspx?ID=8326609&amp;GUID=64958B91-0D61-42D6-98FB-DF701F436C47">
+                Same street sweeper, different contract terms
+              </a>
+            </h3>
+            <p>
+              Claremont’s staff report shows what it put in writing before the
+              Council considered renewing with Nationwide.
+            </p>
+            <small>Source: Claremont City Council staff report</small>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="california">
+        <p class="kicker">CALIFORNIA · RESIDENT GUIDE</p>
+        <h2>
+          <a href="https://www.hcd.ca.gov/planning-and-community-development/housing-elements">
+            California’s housing element guide
+          </a>
+        </h2>
+        <p>
+          When a site appears in West Covina’s housing plan, that alone doesn’t
+          approve construction. Read how the state defines the city’s planning
+          responsibilities.
+        </p>
+      </section>
+      <section class="section money" id="support">
+        <p class="kicker">STAY CONNECTED</p>
+        <h2>Support StayJustIn</h2>
+        <p>
+          Get local reporting in your inbox or help Justin follow up on a story.
+        </p>
+        <div class="moneylinks">
+          <a href="https://stayjustin.substack.com/">
+            Subscribe to the newsletter
+          </a>
+          <a href="/contact/">Share a tip or document</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="brand" href="#top">
+            Stay<span>Just</span>In<span class="dot">.</span>
+          </a>
+          <p>Keeping West Covina informed.</p>
+        </div>
+        <div>
+          <nav aria-label="More coverage">
+            <a href="/city-hall/">City Hall</a>
+            <a href="/development/">Development</a>
+            <a href="/events/">Events</a>
+            <a href="/community-pets/">Pets</a>
+            <a href="/traffic-road-closures/">Road closures</a>
+            <a href="/new-businesses/">Business</a>
+            <a href="/tech-help/">Tech</a>
+            <a href="/neighborhood-impact/">Neighborhoods</a>
+          </nav>
+          <nav aria-label="Publication">
+            <a href="/about/">About</a>
+            <a href="/press/justin-harvey/">Justin Harvey</a>
+            <a href="/contact/">Contact</a>
+            <a href="/privacy-policy/">Privacy</a>
+          </nav>
         </div>
       </div>
-
-      <div class="story-grid">
-        <article class="story-card">
-          <span class="story-tag">Del Norte</span>
-          <h3>
-            <a href="/development/del-norte-unanswered-questions/">
-              What questions remain after Del Norte approval?
-            </a>
-          </h3>
-          <p>
-            Even after approval, key questions remain about park maintenance costs, future traffic impacts, field usability, affordability, and how Del Norte may affect nearby neighborhoods over time.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Combined Impact</span>
-          <h3>
-            <a href="/development/del-norte-city-yard-combined-impact/">
-              Has Del Norte been studied together with City Yard?
-            </a>
-          </h3>
-          <p>
-            Residents asked about cumulative impacts. The answer matters for traffic,
-            services, and infrastructure.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Parks</span>
-          <h3>
-            <a href="/development/del-norte-park-fee/">
-              Will the Del Norte park fee improve Del Norte Park?
-            </a>
-          </h3>
-          <p>
-            Residents want to know where the money will actually be spent.
-          </p>
-        </article>
-
-        <article class="story-card">
-          <span class="story-tag">Athens</span>
-          <h3>
-            <a href="/city-hall/athens-services-west-covina-trash-contract-rate-increases-2048/">
-              What leverage does West Covina have before 2048?
-            </a>
-          </h3>
-          <p>
-             A series of contract amendments extended West Covina's exclusive Athens Services agreement through at least 2048. The deal affects trash rates, enforcement policies, and the City's ability to seek competing waste providers.
-
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header clean-header">
-        <div>
-          <h2 class="section-title">Follow the Big Issues</h2>
-          <p class="section-sub">
-            Permanent coverage areas for ongoing West Covina stories.
-          </p>
-        </div>
-      </div>
-
-      <div class="topics-grid">
-        <a href="/development/" class="topic-card">
-          <span>🏗️</span>
-          <strong>Development Watch</strong>
-        </a>
-
-        <a href="/city-hall/" class="topic-card">
-          <span>🏛️</span>
-          <strong>City Hall Watch</strong>
-        </a>
-
-        <a href="/neighborhood-impact/" class="topic-card">
-          <span>🚗</span>
-          <strong>Neighborhood Impact</strong>
-        </a>
-
-        <a href="/community-pets/" class="topic-card">
-          <span>🐶</span>
-          <strong>Community & Pets</strong>
-        </a>
-
-        <a href="/west-covina-news/" class="topic-card">
-          <span>📰</span>
-          <strong>West Covina News</strong>
-        </a>
-
-        <a href="/events/" class="topic-card">
-          <span>📅</span>
-          <strong>Events</strong>
-        </a>
-      </div>
-    </div>
-  </section>
-
-<p class="article-principle">
-    <span>“Speak up for those who cannot speak for themselves.”</span><br />
-    <strong>— Proverbs 31:8</strong>
-  </p>
-
-
-  <section class="section bottom-links-section">
-    <div class="container bottom-links-card">
-      <h2>More From StayJustIn</h2>
-      <p>
-        Local reporting, public records, document breakdowns, meeting analysis,
-        and ways to send tips.
-      </p>
-
-      <div class="bottom-link-list">
-        <a href="/development/del-norte-project-west-covina/">Del Norte</a>
-        <a href="/development/del-norte-park-fee/">Park Fee</a>
-        <a href="/development/del-norte-field-debate/">Field Debate</a>
-        <a href="/development/del-norte-city-yard-combined-impact/">Combined Impact</a>
-        <a href="/development/del-norte-unanswered-questions/">Unanswered Questions</a>
-        <a href="/development/west-covina-city-yard-brandywine/">City Yard</a>
-        <a href="/city-hall/athens-services-west-covina-trash-contract-rate-increases-2048/">Athens Contract</a>
-        <a href="/contact/">Send a Tip</a>
-        <a href="https://stayjustin.substack.com" target="_blank" rel="noopener noreferrer">
-          Subscribe on Substack
-        </a>
-      </div>
-    </div>
-  </section>
-</MainLayout>
-
-<style>
-  .budget-front-feature { padding-top: 1.5rem; padding-bottom: 1rem; }
-  .budget-front-card { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(245px, 1fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: center; padding: clamp(1.3rem, 3vw, 2.2rem); background: #f8fafc; border: 1px solid #cbd5e1; border-left: 7px solid #0f766e; border-radius: 1rem; }
-  .budget-front-date { display: inline-block; margin: 0 0 .8rem; padding: .5rem .7rem; font-size: .92rem; font-weight: 900; letter-spacing: .045em; color: #064e3b; background: #d1fae5; border: 1px solid #0f766e; border-radius: .4rem; }
-  .budget-front-copy h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.18; margin: 0 0 1rem; }
-  .budget-front-copy h2 a { color: #0f172a; text-decoration: none; }
-  .budget-front-copy h2 a:hover { text-decoration: underline; }
-  .budget-front-copy > p:not(.budget-front-date) { font-size: 1.1rem; line-height: 1.7; color: #334155; }
-  .budget-front-link { display: inline-block; margin-top: .8rem; font-weight: 800; font-size: 1.05rem; color: #065f46; text-decoration: underline; text-underline-offset: 3px; }
-  .budget-front-figures { display: grid; gap: .65rem; }
-  .budget-front-figures > div { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: .8rem 1rem; background: #fff; border: 1px solid #dbe4ea; border-radius: .5rem; }
-  .budget-front-figures span { font-size: .9rem; color: #475569; }
-  .budget-front-figures strong { font-size: 1.35rem; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .budget-front-figures small { color: #475569; line-height: 1.5; }
-  @media (max-width: 750px) { .budget-front-card { grid-template-columns: 1fr; } }
-</style>
-
-
-<style>
-  .budget-coverage-date { display: inline-block; padding: .4rem .65rem; background: #d1fae5; color: #064e3b; border: 1px solid #0f766e; border-radius: .4rem; font-weight: 900; font-size: .94rem; letter-spacing: .03em; }
-  .budget-coverage-note { margin-top: 1.1rem; color: #475569; font-size: .94rem; line-height: 1.6; }
-  .budget-coverage-note a { font-weight: 700; }
-</style>
+    </footer>
+  </body>
+</html>
