@@ -1,0 +1,278 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+
+const title = "West Covina Cleans House? City Attorney Terminated, Forensic Audit Requested, and a Farmers’ Market With Expired Paperwork";
+const description = "December 15 Council recap: a 3–2 city attorney change, a request for a forensic audit, Farmers’ Market permits, police chief recruitment, spending and park improvements. What happened and what remains unconfirmed.";
+const packet = "https://swagit-attachments.granicus.com/uploads/video/agenda_file/412735/AGENDApacket__12-15-26_0435_857_WC.pdf";
+const agendas = "https://www.westcovina.gov/193/Current-Meetings-Agendas";
+const supplemental = "https://californiarecord.org/westcovina/meetings/2026-12-15-city-council-city-council-5f8e1c36-082c-43c5-993d-e6d577978ba7";
+
+const auditAreas = [
+  ["1. Major contracts", "Bidding, contract awards, renewals and purchasing practices"],
+  ["2. Specific projects", "Lighting contracts, solar panels and tree maintenance"],
+  ["3. Transtech Engineers", "Overlapping responsibilities, contracts and independent oversight"],
+  ["4. Health Department", "Spending, authorization, services and performance"],
+  ["5. Legal expenses", "Attorney fees, litigation expenses and payment approvals"],
+  ["6. Community events", "Moon Festival, Boba Fest, sponsorships, facility rentals and youth sports"],
+  ["7. Nonprofit organizations", "City funding, donations, authorization and contract relationships"],
+  ["8. Chamber of Commerce", "Financial support, performance and oversight"],
+  ["9. Restricted funds", "Grants, special-purpose funding and employee overtime"],
+  ["10. Fire permit revenue", "Fees assessed, waived, collected or outstanding"],
+  ["11. Audit Committee", "Access to records, authority and effectiveness"],
+  ["12. City-owned property", "Leases, rental agreements and financial arrangements"],
+  ["13. Uncollected revenue", "Outstanding payments, reimbursements and money potentially recoverable"],
+  ["14. City Council*", "Council expenditures, reportedly added during the meeting"],
+];
+const consentItems = [
+  ["Fire station roof replacement contract", "$371,080"],
+  ["Sewer Master Plan contract", "$431,525"],
+  ["Commissioner appointments", "Informational"],
+  ["Redevelopment obligations schedule", "$2,122,872"],
+  ["Fire command vehicle", "$77,813.46"],
+  ["Equipment for ten police vehicles", "$291,926.33"],
+  ["Orangewood Park playground equipment", "$605,300"],
+];
+const tracker = [
+  ["Independent forensic audit", "Request approved*"],
+  ["Permanent city attorney selection", "Pending*"],
+  ["Police chief recruitment", "Future agenda*"],
+  ["Farmers’ Market authorization", "Records needed"],
+  ["Flock Safety and ALPR oversight", "Presentation pulled"],
+  ["City Yard and Fire Station 1", "Future consideration"],
+  ["Proposed city Health Department", "Unresolved"],
+  ["Sportsplex operations", "Future consideration"],
+  ["Street sweeping contract review", "Future consideration"],
+  ["Audit Committee authority", "Future consideration"],
+  ["Orangewood Park improvements", "Equipment approved"],
+];
+---
+
+<MainLayout title={`${title} | StayJustIn`} description={description} canonical="https://www.stayjustin.com/city-hall/december-15-2026-council-recap/">
+  <section class="section">
+    <div class="container">
+      <article class="recap">
+        <p class="page-kicker">City Hall · December 15 regular meeting</p>
+        <h1>{title}</h1>
+        <ArticleMetadata category="Council recap" published="December 18, 2026" author="Justin Harvey" />
+        <p class="lead">A new mayor, a new direction, and a growing list of questions that deserve answers.</p>
+        <figure class="recap-photo">
+          <img src="/home/city-hall.jpg" alt="West Covina City Hall" width="1536" height="1142" fetchpriority="high" />
+          <figcaption>West Covina City Hall · File photo</figcaption>
+        </figure>
+        <aside class="editorial-note" aria-label="Reporting disclaimer"><strong>Reporting note — December 18:</strong> This report draws on StayJustIn’s firsthand meeting observations, the official agenda packet and a supplementary meeting recap. An asterisk (*) identifies information that still requires confirmation against the official recording, minutes or final documents. The original agenda establishes what was proposed; it does not, by itself, establish what passed. We will update the report as official confirmation becomes available.</aside>
+
+        <p>Well, West Covina, apparently nobody told our new City Council that December was supposed to be the slow part of the year.</p>
+        <p>Less than two weeks after Ollie Cantos was sworn in as mayor, the Council terminated its city attorney, appointed a replacement on an acting basis, voted to pursue an independent forensic audit,* discussed how to recruit our next police chief, and addressed some rather interesting findings involving our local Farmers’ Market.</p>
+        <p>Somewhere in between, we managed to squeeze in sewer infrastructure, fire station repairs, police vehicles and a new playground.</p>
+        <p>Not exactly your average Tuesday night.</p>
+        <p>But underneath all the motions, presentations, disagreements and government terminology, there’s a bigger story developing in West Covina.</p>
+        <p>Let’s break it down.</p>
+
+        <h2 id="city-attorney">1. The City Attorney Is Out — Effective Immediately</h2>
+        <p>Perhaps the biggest personnel decision of the evening came from closed session.</p>
+        <p>On a motion by Councilmember Brian Gutierrez, seconded by Councilmember Fredrick Sykes, the Council voted <strong>3–2 to terminate its relationship with Jones &amp; Mayer, the law firm providing West Covina’s city attorney services.</strong>*</p>
+        <p>The Council subsequently voted 3–2 to appoint Rick R. Olivarez of Olivarez Madruga Law Organization LLP as acting city attorney, effective immediately.*</p>
+        <p>Olivarez is the <a href="https://omlolaw.com/team/rick-r-olivarez/">founding and managing partner of the firm</a>, with experience representing municipal governments. A draft solicitation for permanent city attorney services is expected to come before the Council.*</p>
+        <p class="disclaimer">* The termination and acting appointment were announced in the closed-session report-out and recorded in our meeting notes. The individual roll calls, final contract terms and exact future agenda date have not yet been independently confirmed in official minutes.</p>
+        <p>Now, changing attorneys isn’t necessarily a bad thing. Keeping the same attorney isn’t necessarily a good thing, either.</p>
+        <p>What matters is whether the city receives competent, independent legal advice at a reasonable cost.</p>
+        <p>For residents, the questions are fairly straightforward:</p>
+        <ul>
+          <li>What were the financial terms of the previous agreement?</li>
+          <li>What will the new firm charge the city?</li>
+          <li>Are there any termination-related expenses?</li>
+          <li>How will existing litigation be transferred?</li>
+          <li>Will the permanent selection process be competitive and transparent?</li>
+        </ul>
+        <p>Considering our city’s history of legal expenditures, these aren’t insignificant questions.</p>
+        <p>Changing the person holding the checkbook doesn’t necessarily change how the checkbook is used.</p>
+
+        <h2 id="forensic-audit">2. Follow the Money: West Covina Requests a Forensic Audit</h2>
+        <div class="metrics"><div><small>Reported vote*</small><strong>5–0</strong><span>Request approved</span></div><div><small>Reported areas of review*</small><strong>14</strong><span>Expanded from 13</span></div></div>
+        <p>Remember the <a href="/city-hall/december-3-2026-council-recap/">December 3 special meeting</a> when the Council agreed to bring forward a forensic audit request?</p>
+        <p>Well, it came back. And this time, it was an actual agenda item.</p>
+        <p>The Council reportedly voted unanimously to proceed with a letter asking California Assemblymember Blanca Rubio and State Senator Susan Rubio to sponsor a request for an independent forensic audit through the Joint Legislative Audit Committee.*</p>
+        <p>The original proposal contained 13 areas of investigation. A 14th area covering Council expenditures was reportedly added unanimously.*</p>
+        <p class="disclaimer">* The published meeting recap reports the 5–0 vote and the added 14th subject. The original 13 subjects are documented in the agenda packet; the final signed letter, amendment wording and official roll call remain to be verified.</p>
+        <h3>What’s on the list for financial review?</h3>
+        <div class="table-wrap" role="region" aria-label="Proposed audit areas" tabindex="0"><table><thead><tr><th scope="col">Area</th><th scope="col">What the proposed audit would examine</th></tr></thead><tbody>{auditAreas.map(([area, scope]) => <tr><th scope="row">{area}</th><td>{scope}</td></tr>)}</tbody></table></div>
+        <p>The original audit proposal identifies two particular starting priorities: legal expenditures and the financial accounting of the Moon Festival and Boba Fest.</p>
+        <p>It also requests preservation of relevant records and secure access for the State Auditor to supporting legal billing documentation.</p>
+        <h3>But hold your horses.</h3>
+        <p>A vote requesting a forensic audit is not a finding of fraud. It isn’t even the completed authorization of an audit.</p>
+        <p>The request still needs to move through the state process. If authorized, investigators would examine the records and determine what the evidence actually establishes.</p>
+        <p>Personally, I want the audit to identify everything that’s being done wrong. But I equally want it to identify everything that’s being done right. Accountability works both ways.</p>
+        <p>The objective should be finding the truth, not manufacturing a particular outcome.</p>
+        <p><a href={packet + "#page=191"}>Read the original proposed forensic audit letter — pages 191–196</a>. This is separate from the <a href="/accountability/west-covina-high-risk-audit/">existing State Auditor high-risk review</a>.</p>
+
+        <h2 id="farmers-market">3. Our Farmers’ Market Has Been Growing More Than Vegetables</h2>
+        <p>This is where things got particularly interesting.</p>
+        <p>While reviewing temporary-use and special-event permits, city staff provided a history of West Covina’s Farmers’ Market.</p>
+        <p>And buried on page 140 of the agenda packet was a sentence that caught my attention.</p>
+        <blockquote>“There are no further planning applications or permits on file for the West Covina Farmers’ Market.”</blockquote>
+        <p>That’s not my allegation. That’s the City’s own staff report.</p>
+        <h3>The Farmers’ Market paper trail</h3>
+        <ul class="timeline">
+          <li><strong>September 20, 2011:</strong> City Council approves relocating the market to South Glendora Avenue, subject to conditions.</li>
+          <li><strong>December 21, 2011:</strong> Planning approves Administrative Use Permit No. 11-36, valid for one year.</li>
+          <li><strong>December 2012:</strong> The original permit’s stated one-year validity period ends.</li>
+          <li><strong>February 7, 2017:</strong> The City enters into a facility-use agreement with Amy Arnold of Farmers Market and Local Community Events.</li>
+          <li><strong>December 15, 2026:</strong> Staff reports that the facility-use agreement has expired and no subsequent Planning applications or permits are on file.</li>
+        </ul>
+        <p>The market remains identified by city staff as an active Farmers’ Market.</p>
+        <p>Now, before somebody thinks I’m declaring war on tomatoes, let me explain.</p>
+        <p>I support farmers’ markets, local businesses, community gatherings and opportunities for residents to come together. The issue isn’t whether somebody should be selling strawberries on Saturday morning.</p>
+        <p>The issue is whether the same rules are being applied consistently throughout our city.</p>
+        <p>If another business or nonprofit organization wants to organize an event, close a public street or operate a recurring market, what requirements must they meet? And have those same requirements been applied here?</p>
+        <h3>What the City is proposing</h3>
+        <p>Staff recommended moving toward an annual permitting process for recurring events. This would potentially include:</p>
+        <ul><li>Annual administrative permits.</li><li>Annual fire permits.</li><li>Engineering and street encroachment permits where necessary.</li><li>Traffic control plans.</li><li>Reduced renewal fees when event operations remain unchanged.</li><li>Periodic safety inspections.</li></ul>
+        <p>The existing administrative permit fee is approximately $1,464, while staff discussed reducing subsequent Planning renewals to approximately $400 under certain conditions. Additional Fire, Engineering and public safety costs may apply.</p>
+        <p>The Fire Department also discussed taking a more practical approach to inspections, focusing on genuine hazards such as cooking equipment and propane rather than treating every vendor selling merchandise from a canopy as though they’re operating a refinery.</p>
+        <p>That seems reasonable to me. Simplifying the process for businesses while maintaining public safety is something worth supporting.</p>
+        <p>However, fixing the process moving forward doesn’t answer the questions about how it was administered previously.</p>
+        <p>StayJustIn will continue examining the permits, agreements, insurance documentation and records of authorization.</p>
+        <p>The absence of Planning records alone does not establish that every required permit was missing or that the operator acted improperly. That’s exactly why we need the records.</p>
+        <p class="disclaimer">* Item 9 was presented and discussed. The exact final disposition and any formal direction to staff have not yet been verified; the proposed annual process should not be treated as adopted policy based on this report.</p>
+        <p><a href={packet + "#page=140"}>View the City’s Farmers’ Market findings on page 140</a>.</p>
+
+        <h2 id="flock-safety">4. Flock Safety: The Presentation That Wasn’t</h2>
+        <p>Item 8 was supposed to provide residents with information about the West Covina Police Department’s investigative technology, including automated license plate readers and Flock Safety.</p>
+        <p>The presentation was expected to address how the technology is used, who has access, data retention, department policies, auditing and access controls, and how the technology has assisted investigations.</p>
+        <p>The presentation was pulled by the city manager.</p>
+        <p>Interestingly, this report was originally requested by then-Mayor Letty Lopez-Viado on August 18, 2026. <a href={packet + "#page=137"}>See the official staff report.</a></p>
+        <p>Four months later, residents are still waiting.</p>
+        <p>I support giving law enforcement effective tools to protect our community. I also support knowing what happens to information collected about the community it’s protecting.</p>
+        <p>Those two positions are not mutually exclusive.</p>
+        <p>Pulling an agenda item doesn’t establish misconduct. But it also doesn’t resolve the questions the presentation was intended to answer. Hopefully, we’ll see it return soon.</p>
+
+        <h2 id="police-chief">5. A New Police Chief: Who Gets to Make the Decision?</h2>
+        <p>First, congratulations to retiring Police Chief Antonio Cortina, whose retirement was recognized during the meeting following approximately 30 years of service.*</p>
+        <p>We shouldn’t allow disagreements at City Hall to overshadow the people who have dedicated decades of their lives to serving our community.</p>
+        <p>With his retirement approaching, however, West Covina must prepare for its next police chief.</p>
+        <p>Councilmember Gutierrez proposed bringing forward a recruitment process that would include:</p>
+        <ul><li>An independent executive recruitment firm.</li><li>Equal consideration of internal and external applicants.</li><li>Published qualifications and evaluation standards.</li><li>Community input.</li><li>An independent interview panel.</li><li>Consistent interview questions and scoring.</li><li>Greater transparency surrounding the selection process.</li></ul>
+        <p>Former police chiefs Richard Vaughn and Frank Wills were suggested as potential panel participants, subject to availability and appropriate conflict-of-interest screening.</p>
+        <p>Councilwoman Lopez-Viado raised concerns regarding the handling of personnel matters and the Council’s involvement in the city manager’s hiring responsibilities.</p>
+        <p>The request to bring back the proposed recruitment process reportedly passed 3–2.*</p>
+        <div class="table-wrap" role="region" aria-label="Reported police chief recruitment request vote" tabindex="0"><table><thead><tr><th scope="col">Councilmember</th><th scope="col">Reported vote*</th></tr></thead><tbody>{[["Ollie Cantos","Yes"],["Brian Gutierrez","Yes"],["Fredrick Sykes","Yes"],["Letty Lopez-Viado","No"],["Rosario Diaz","No"]].map(([name,vote]) => <tr><th scope="row">{name}</th><td>{vote}</td></tr>)}</tbody></table></div>
+        <p><strong>No permanent police chief was selected through this vote.</strong> The city manager retains the hiring responsibility under the current process, with Council ratification of department director appointments as described during the meeting.</p>
+        <p>Residents should expect a process that balances transparency, professional qualifications and legitimate applicant confidentiality.</p>
+        <p class="disclaimer">* The retirement recognition is listed in the agenda; the approximate length of service and the complete recruitment-request roll call are reported in the supplementary meeting recap. Confirm the official vote and final recruitment language when available. No final hiring procedure was adopted through this agenda request.</p>
+
+        <h2 id="consent-calendar">6. Seven Items, One Vote</h2>
+        <p>All seven consent calendar items passed unanimously, according to StayJustIn’s firsthand meeting notes.* If you blinked, you might have missed some fairly substantial financial decisions.</p>
+        <p>Here’s what was approved, based on the agenda packet and the meeting vote.</p>
+        <div class="table-wrap" role="region" aria-label="Consent calendar amounts" tabindex="0"><table><thead><tr><th scope="col">Item</th><th scope="col">Financial amount</th></tr></thead><tbody>{consentItems.map(([item, amount]) => <tr><th scope="row">{item}</th><td>{amount}</td></tr>)}</tbody></table></div>
+        <p>* The seven-item vote is based on firsthand observation; official approved minutes are not yet verified. These figures represent different types of expenditures, obligations and authorizations. They should not simply be added together and presented as new General Fund spending.</p>
+        <h3>Fire station roof repairs</h3>
+        <p>Best Contracting Services received the construction contract for Project No. 27001, identified in the packet as the Fire Station No. 123 Roof Replacement and Improvements Project.</p>
+        <ul><li>Construction contract: $371,080.</li><li>Contingency allowance: $55,662.</li><li>Total estimated project budget, including management and inspection: $513,899.99.</li><li>Eleven bids received.</li><li>Anticipated completion: Spring 2027.*</li></ul>
+        <p class="disclaimer">* The completion date is a staff estimate, not a guaranteed finish date.</p>
+        <p>Considering the ongoing discussions surrounding our aging fire facilities, this is a necessary infrastructure improvement. A leaking roof doesn’t particularly care who’s sitting in the mayor’s chair.</p>
+        <h3>Sewer infrastructure</h3>
+        <p>Engineering Resources of Southern California received a $431,525 professional services contract to develop a comprehensive Sewer Master Plan. The plan will evaluate infrastructure conditions, capacity, future demand and necessary improvements.</p>
+        <p>One proposal was received. Staff determined that the firm met the requirements and that its proposed fees were reasonable. Funding comes from the sewer fund, Fund 189. The total project planning budget is estimated at $474,677.50, including project management.</p>
+        <p>Not the most exciting topic until something backs up into your house. Then suddenly, everybody becomes interested in sewer infrastructure.</p>
+        <h3>Police vehicle equipment</h3>
+        <p>The Council authorized $291,926.33 to equip ten police vehicles. It also authorized a five-year agreement with 10-8 Retrofit, Inc., with a maximum value of $2 million.</p>
+        <p>The initial ten vehicles are being equipped using federal asset forfeiture funds. The $2 million figure represents a contract ceiling over five years, not a $2 million immediate payment.</p>
+        <h3>Fire command vehicle</h3>
+        <p>The Fire Department received approval to purchase a new 2027 Ram 3500 battalion chief command vehicle for $77,813.46.</p>
+        <p>The existing reserve vehicle is a 2001 Ford Excursion with approximately 145,470 miles and recurring mechanical problems.</p>
+        <p>Funding will come from the Fire Facilities Development Impact Fund, not directly from the General Fund. The purchase price does not include all the specialized communications equipment and vehicle modifications that may subsequently be required.</p>
+        <h3>Redevelopment obligations</h3>
+        <p>The Council, acting as the Successor Agency, approved its schedule of outstanding redevelopment obligations for fiscal year 2027–28. The requested $2,122,872 relates to obligations of the former Redevelopment Agency and is subject to the state approval process.</p>
+        <p>Again, this is not the same as approving $2.1 million in new city programs.</p>
+
+        <h2 id="orangewood-park">7. Some Good News: Orangewood Park Is Getting an Upgrade</h2>
+        <div class="metrics"><div><small>Equipment purchase</small><strong>$605,300</strong></div><div><small>Project appropriation</small><strong>$1.5M</strong></div></div>
+        <p>Finally, something our younger residents probably care more about than a forensic audit.</p>
+        <p>The Council approved playground equipment from Kompan California for Orangewood Park, along with a $1.5 million budget amendment for the improvement project. The equipment purchase is part of the project, not an additional $605,300 on top of that budget.</p>
+        <p>The existing playground was identified as one of the city’s oldest and a high priority for replacement.</p>
+        <p>The improvements will be funded through designated park development fees, with installation services going through a separate competitive bidding process.</p>
+        <p>This is what I like seeing. Residents deserve safe parks, well-maintained equipment and places where families can spend time together without having to drive to another city.</p>
+        <p>West Covina deserves to be a city we’re proud of, not just a city we’re constantly complaining about.</p>
+
+        <h2>8. Meet Your Incoming City Commissioners</h2>
+        <p>The meeting also included an informational report announcing the following appointments:</p>
+        <div class="table-wrap" role="region" aria-label="Commissioner appointments" tabindex="0"><table><thead><tr><th scope="col">Commissioner</th><th scope="col">Commission</th></tr></thead><tbody>{[["Gia Cablayan","Community and Senior Services"],["Alfonso Tautinez","Community and Senior Services"],["Cesar Cervantes","Planning"],["Michael S. Lin","Human Resources"],["Gina Rodriguez","Planning"]].map(([name,commission]) => <tr><th scope="row">{name}</th><td>{commission}</td></tr>)}</tbody></table></div>
+        <p>Congratulations to all five. These commissions play an important role in shaping recommendations that eventually reach the City Council.</p>
+        <p>For residents interested in getting involved, attending commission meetings is another opportunity to participate before decisions reach the finish line.</p>
+
+        <h2 id="other-requests">9. Fireworks, the Sportsplex and Getting Our Priorities Straight</h2>
+        <p>Several additional subjects were raised toward the end of the evening for future consideration.</p>
+        <h3>Fourth of July celebrations</h3>
+        <p>Council members discussed event safety, potential locations, scheduling alternatives and whether changes could reduce costs. Councilwoman Lopez-Viado also expressed the preference she’s heard from residents for traditional fireworks over drone shows.</p>
+        <p>No final decision establishing a new Fourth of July celebration was confirmed.</p>
+        <h3>Sportsplex</h3>
+        <p>A future report was reportedly requested concerning pedestrian access and an additional exit at the Sportsplex.* Given the importance of crowd management and public safety at large community gatherings, this deserves attention.</p>
+        <h3>Strategic planning</h3>
+        <p>Councilwoman Lopez-Viado raised a point I believe deserves recognition. With a growing number of Council requests and limited staff resources, the City should establish shared priorities and determine which projects need to be addressed first.</p>
+        <p>Other Council members expressed support for developing a strategic planning process. And frankly, I agree.</p>
+        <p>Having twenty things on a to-do list doesn’t mean you’ve accomplished twenty things.</p>
+        <p>I’d like to see a publicly accessible list identifying what the Council has requested, who’s responsible for it, when it’s expected to return and whether it’s actually been completed.</p>
+        <p>Otherwise, we’re just collecting motions like they’re Pokémon cards.</p>
+        <p class="disclaimer">* The precise motions, vote counts and return dates for these end-of-meeting requests still need confirmation. Discussion and support for a future report do not establish a final change to city policy or event plans.</p>
+
+        <h2 id="tracker">What’s Next? The StayJustIn Accountability Tracker</h2>
+        <p>The December 3 and December 15 meetings have created a substantial list of issues that residents should continue following.</p>
+        <div class="table-wrap" role="region" aria-label="Issues to follow" tabindex="0"><table><thead><tr><th scope="col">Issue</th><th scope="col">Status as of December 18</th></tr></thead><tbody>{tracker.map(([issue,status]) => <tr><th scope="row">{issue}</th><td>{status}</td></tr>)}</tbody></table></div>
+        <p class="disclaimer">* See the reporting notes above concerning pending confirmation of final wording, individual votes and future agenda dates.</p>
+        <p>The agenda lists January 5, 2027, at 7 p.m. as the tentative next regular Council meeting. The recruitment discussions reportedly referenced February 5, 2027.* Check the <a href={agendas}>City’s posted agendas</a> before making plans.</p>
+        <p class="disclaimer">* The reported February 5 date is not confirmed as the scheduled date for those items or as a regular meeting date.</p>
+        <p>The real test of this Council won’t be how many proposals it introduces. It’ll be how many it brings to completion, how responsibly it spends our money and how openly it communicates the results.</p>
+        <h2>My Take: A Change in Leadership Isn’t the Same as a Change in Government</h2>
+        <p>There’s clearly a different direction being pursued at City Hall. Whether that ultimately translates into meaningful improvements remains to be seen.</p>
+        <p>I’m not interested in replacing automatic opposition with automatic support. Nor am I interested in turning local government into a team sport where residents defend every decision made by their favorite councilmember.</p>
+        <p>We all live in the same city. We drive on the same roads, depend on the same emergency services, visit the same parks and contribute to the same public resources.</p>
+        <p>When something is done well, I’ll acknowledge it. When something doesn’t add up, I’ll question it. When I’m wrong, I’ll correct it.</p>
+        <p>And when the paperwork is missing, well… I’ll probably be bothering the City Clerk again.</p>
+        <p>That’s what StayJustIn is about. Not telling you what to think, but making sure you have enough information to think for yourself.</p>
+        <p>Because an informed community isn’t an inconvenience to good government.</p>
+        <p><strong>It’s essential to it.</strong></p>
+        <p><strong>Stay informed. Stay involved. StayJustIn.</strong></p>
+        <p>— Justin Harvey<br />Founder | <a href="/">StayJustIn.com</a></p>
+
+        <h2>Sources and editorial notes</h2>
+        <ul>
+          <li><a href={packet}>December 15, 2026 — official City Council agenda packet (196 pages)</a>.</li>
+          <li><a href={agendas}>West Covina official meeting archive</a>.</li>
+          <li>StayJustIn’s firsthand meeting observations and transcript excerpts.</li>
+          <li><a href={supplemental}>Supplementary meeting recap and transcript index</a> — AI-transcribed and not an official record.</li>
+          <li><a href="/city-hall/december-3-2026-council-recap/">StayJustIn’s December 3 Council recap</a>.</li>
+        </ul>
+        <p>Have a document or question that would help clarify any of these issues? <a href="/contact/">Send it to StayJustIn.</a> We will correct or update the report as additional records become available.</p>
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .recap { max-width: 900px; margin-inline: auto; }
+  .recap h1 { overflow-wrap: break-word; }
+  .lead { font-size: 1.18rem; }
+  .recap h2 { margin: 2.5rem 0 0.8rem; scroll-margin-top: 5rem; }
+  .recap h3 { margin: 1.5rem 0 0.6rem; }
+  .recap p, .recap li { line-height: 1.7; }
+  .recap a { text-decoration: underline; text-underline-offset: .15em; }
+  .recap-photo { margin: 1.25rem 0; }
+  .recap-photo img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; display: block; }
+  .recap-photo figcaption { font-size: .82rem; margin-top: .4rem; color: #526174; }
+  .editorial-note, .disclaimer { border-left: 4px solid #b7791f; background: #fff7e5; color: #51370d; padding: .85rem 1rem; margin-block: 1.15rem; border-radius: 4px; line-height: 1.6; }
+  .disclaimer { font-size: .9rem; }
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .metrics div { background: #f0f4f8; border: 1px solid #dce4ed; border-radius: 8px; padding: 1rem; color: #172b42; }
+  .metrics small, .metrics span { display: block; font-size: .9rem; }
+  .metrics strong { display: block; font-size: clamp(1.35rem, 4vw, 2rem); margin: .25rem 0; }
+  blockquote { background: #f0f4f8; color: #172b42; border-left: 4px solid #365c79; font-size: 1.12rem; padding: 1rem; margin: 1rem 0; }
+  .timeline { border-left: 3px solid #d5e0ea; padding-left: 1.3rem; margin-block: 1rem; }
+  .timeline li { margin-bottom: .65rem; }
+  .table-wrap { overflow-x: auto; margin-block: 1rem; }
+  table { border-collapse: collapse; width: 100%; text-align: left; }
+  td, th { padding: .65rem; border-bottom: 1px solid #d1d5db; vertical-align: top; }
+  thead { background: #f0f4f8; color: #172b42; }
+  tbody th { font-weight: 600; }
+  @media (max-width: 480px) { .metrics { gap: .5rem; } .metrics div { padding: .7rem; } td, th { padding: .5rem; } }
+</style>
