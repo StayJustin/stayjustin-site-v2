@@ -1,0 +1,107 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+
+const title = "Nearly Three Decades in Uniform: West Covina Honors Chief Tony Cortina";
+const description = "West Covina recognized retiring Police Chief Antonio ‘Tony’ Cortina on December 15, 2026. His career began in 1997 and included approximately 27 years serving West Covina; here’s his story and what comes next.";
+const canonical = "https://www.stayjustin.com/west-covina-news/chief-antonio-cortina-retirement/";
+const photo = "/images/chief-cortina-retirement-2026.webp";
+const councilPhoto = "/images/chief-cortina-retirement-council-2026.webp";
+const cityBio = "https://www.westcovina.gov/m/directory/employee?eid=45";
+const departmentBio = "https://www.wcpd.org/command-staff/";
+const appointment = "https://swagit-attachments.granicus.com/uploads/video/agenda_file/325206/1-7_WestCovinaCC.pdf#page=189";
+const appointmentVote = "https://www.publicceo.com/2025/01/west-covina-appoints-antonio-cortina-as-new-chief-of-police/";
+const agenda = "https://swagit-attachments.granicus.com/uploads/video/agenda_file/412735/AGENDApacket__12-15-26_0435_857_WC.pdf#page=2";
+const tribute = "https://www.govinfo.gov/content/pkg/CREC-2026-12-16/html/CREC-2026-12-16-pt1-PgE1415-3.htm";
+---
+<MainLayout title={title + " | StayJustIn"} description={description} canonical={canonical} socialImage={"https://www.stayjustin.com" + photo}>
+  <article class="retirement-story">
+    <div class="story-wrap">
+      <p class="page-kicker">Community Spotlight · Public Safety</p>
+      <h1>{title}</h1>
+      <ArticleMetadata category="Community recognition" published="December 20, 2026" author="Justin Harvey" />
+      <p class="dek">From patrol officer to West Covina’s 14th police chief, Antonio “Tony” Cortina is preparing to retire on December 31 after a career that began in 1997.</p>
+      <figure class="hero-photo">
+        <img src={photo} alt="Police Chief Antonio Cortina speaks beside Mayor Ollie Cantos during the December 15 retirement recognition in West Covina Council Chambers" width="1536" height="1152" fetchpriority="high" />
+        <figcaption>Chief Cortina addresses the Council Chambers during his retirement recognition on December 15, 2026. Photo: Justin Harvey / StayJustIn.</figcaption>
+      </figure>
+
+      <p>With everything that went on at Tuesday night’s City Council meeting, there was one moment I didn’t want to get lost somewhere between the motions, the votes and the stack of paperwork.</p>
+      <p>West Covina took a moment to recognize Police Chief Antonio “Tony” Cortina as he prepares to retire.</p>
+      <p>Nearly 30 years in law enforcement. Approximately 27 of those years right here in West Covina. Think about how much our city has changed in that time. Through it all, Chief Cortina worked his way up from patrol to leading the very department he joined in 1999.</p>
+      <p>That deserves a story of its own.</p>
+
+      <div class="career-facts" aria-label="Career at a glance">
+        <div><strong>1997</strong><span>Began in San Marino</span></div>
+        <div><strong>1999</strong><span>Joined West Covina PD</span></div>
+        <div><strong>2025</strong><span>Became police chief</span></div>
+      </div>
+
+      <h2>From the streets to the chief’s office</h2>
+      <p>According to the <a href={departmentBio}>Police Department’s official biography</a>, Cortina began with San Marino PD before moving to West Covina. His career here took him through patrol, K-9 work, investigations and training. As he advanced, he supervised specialized investigative teams, professional standards and patrol operations, eventually becoming a captain in 2021.</p>
+      <p>He spent 19 years as a member of SWAT, including eight as a team leader, and taught defensive tactics for 24 years. His service also earned him the department’s Bronze Star. He holds degrees from Penn State and the University of San Diego, including a master’s in law enforcement and public safety leadership.</p>
+      <p>On January 7, 2025, the City Council voted 5–0 to confirm his appointment as chief. The <a href={appointment}>staff report from that meeting</a> documented more than 25 years with the city at the time.</p>
+
+      <h2>Recognition beyond City Hall</h2>
+      <p>On December 16, the day after West Covina’s recognition, Congressman Gilbert Ray Cisneros Jr. entered a tribute to Chief Cortina into the <a href={tribute}>Congressional Record</a>. It identifies December 31, 2026, as his retirement date, recognizes him as West Covina’s first Hispanic police chief and notes that he grew up in the community he returned to serve.</p>
+      <p>The tribute credits him with expanding the Citizens Academy and Neighborhood Watch, bringing faith leaders together through the Chief’s Clergy Council, and supporting officer wellness through initiatives including Sandy, the department’s first therapy dog.</p>
+      <p>Those are the kinds of efforts that matter beyond the badge. The relationship between our police department and the people who live here isn’t built in a single meeting. It takes years of people showing up for one another.</p>
+
+      <figure class="wide-photo">
+        <img src={councilPhoto} alt="Residents in the audience as Chief Cortina speaks during the December 15 Council meeting" width="1536" height="1152" loading="lazy" />
+        <figcaption>A wider view of the Council Chambers during the recognition. Photo: Justin Harvey / StayJustIn.</figcaption>
+      </figure>
+
+      <h2>So, what happens next?</h2>
+      <p>West Covina now has to prepare for a new police chief. Later in the December 15 meeting, the Council considered a request to bring back a proposed recruitment process involving outside recruiting assistance, consideration of both internal and external candidates, and consistent evaluation criteria.</p>
+      <p>The request reportedly passed 3–2.* It was a vote to bring the matter back for consideration, not a vote to select a successor or adopt a final hiring process. Questions about the city manager’s role and Council oversight will be important as that discussion moves forward.</p>
+      <aside class="related" aria-label="Related recruiting coverage">
+        <p class="page-kicker">Related coverage</p>
+        <h3><a href="/city-hall/december-15-2026-council-recap/#police-chief">Who will lead West Covina PD next — and how will that person be selected?</a></h3>
+        <p>Read the proposal, the reported vote, and the questions residents should watch as recruitment develops.</p>
+        <a class="read-more-link" href="/city-hall/december-15-2026-council-recap/#police-chief">Read the police chief recruitment breakdown →</a>
+      </aside>
+      <p class="verification">* Recruitment vote details remain subject to verification against the official minutes or recording, as explained in the linked Council recap. The career dates and planned retirement date are supported by official biographical and congressional records.</p>
+      <h2>Thank you, Chief.</h2>
+      <p>Accountability is a big part of why StayJustIn exists. But if we’re going to make a point of shining a light on what needs improvement, we should also make a point of recognizing dedication and service when we see it.</p>
+      <p>To Chief Cortina and his family, thank you for the years of service and the sacrifices that come with them. Wishing you a well-earned retirement.</p>
+      <p>And to our West Covina neighbors: if you have a positive memory or story from his years of service, <a href="/contact/">I'd love to hear it</a>.</p>
+
+      <div class="sources">
+        <h2>Sources and records</h2>
+        <ul>
+          <li><a href={cityBio}>City of West Covina official biography</a></li>
+          <li><a href={departmentBio}>West Covina Police Department command staff biography</a></li>
+          <li><a href={appointment}>January 7, 2025 staff report, item 3, appointment of police chief</a> and <a href={appointmentVote}>published appointment announcement</a></li>
+          <li><a href={agenda}>December 15, 2026 Council agenda, retirement recognition</a></li>
+          <li><a href={tribute}>Congressional Record, December 16, 2026, pages E1415–E1416</a></li>
+        </ul>
+        <p>Meeting photographs are original StayJustIn coverage. Congressman's comments are attributed to his published tribute.</p>
+      </div>
+      <p class="signoff">Stay informed. Stay involved. StayJustIn.</p>
+    </div>
+  </article>
+</MainLayout>
+<style>
+  .retirement-story{padding:clamp(1.5rem,4vw,3rem) 0 5rem}
+  .story-wrap{max-width:850px;margin:0 auto;padding:0 20px}
+  .retirement-story h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.12;letter-spacing:-.035em;margin:.8rem 0 1.25rem;color:#132d46}
+  .retirement-story h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:2rem 0 .75rem;color:#132d46}
+  .retirement-story p{font-size:1.08rem;line-height:1.76;margin:0 0 1.15rem}
+  .retirement-story .page-kicker{font-size:.85rem;line-height:1.4}
+  .retirement-story .dek{font-size:1.25rem;line-height:1.55;color:#4b5563}
+  .retirement-story figure{margin:1.6rem 0 2rem}
+  .retirement-story figure img{display:block;width:100%;height:auto;border-radius:8px}
+  .retirement-story figcaption{color:#52616f;font-size:.86rem;margin-top:.5rem;line-height:1.5}
+  .career-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.6rem 0 2rem}
+  .career-facts div{padding:1rem .75rem;background:#eef4f7;border-radius:8px;display:flex;flex-direction:column;gap:.35rem}
+  .career-facts strong{font-size:clamp(1.5rem,4vw,2.1rem);color:#132d46}
+  .career-facts span{font-size:.9rem;line-height:1.4}
+  .related{padding:1.4rem;background:#eef4f7;border-left:4px solid #146579;border-radius:8px;margin:1.5rem 0}
+  .related h3{font-size:1.35rem;line-height:1.4;margin:.3rem 0 .8rem}
+  .retirement-story .verification,.sources p{font-size:.9rem;color:#52616f}
+  .sources{border-top:1px solid #dce5eb;margin:2rem 0;padding:0 0 1rem}
+  .sources li{margin:.6rem 0}
+  .signoff{font-weight:700;color:#132d46}
+  @media(max-width:480px){.career-facts{gap:.4rem}.career-facts div{padding:.75rem .5rem}.career-facts span{font-size:.8rem}}
+</style>
