@@ -1,0 +1,67 @@
+---
+import snapshot from "../data/community-daily.json";
+const { limit = 10 } = Astro.props;
+const now = Date.now();
+const age = now - Date.parse(snapshot.checkedAt);
+const fresh = snapshot.status === "ok" && age >= -300000 && age < 24*3600000;
+const events = fresh ? snapshot.events.filter(event => Date.parse(event.end) > now).slice(0,limit) : [];
+const zone = "America/Los_Angeles";
+const month = new Intl.DateTimeFormat("en-US",{month:"short",timeZone:zone});
+const day = new Intl.DateTimeFormat("en-US",{day:"numeric",timeZone:zone});
+const weekday = new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:zone});
+const time = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:zone});
+const checked = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:zone,timeZoneName:"short"}).format(new Date(snapshot.checkedAt));
+---
+<div class="community-calendar" data-community-calendar data-checked-at={snapshot.checkedAt} data-source-status={snapshot.status}>
+  {events.map(event => (
+    <div class="event" data-start={event.start} data-end={event.end}>
+      <div class="stamp"><span>{month.format(new Date(event.start)).toUpperCase()}</span><b>{day.format(new Date(event.start))}</b></div>
+      <div>
+        <h3><a href={event.url}>{event.title}</a></h3>
+        <p>{weekday.format(new Date(event.start))} · {time.format(new Date(event.start))}–{time.format(new Date(event.end))} · {event.location}</p>
+      </div>
+    </div>
+  ))}
+  <p class="hint" data-calendar-status>{fresh ? (events.length ? "Times and locations from the City calendar. Confirm details before heading out." : "No eligible upcoming listings in the latest calendar check.") : "Calendar refresh unavailable or out of date. Check the official calendar directly."}</p>
+  <small>City calendar last checked: {checked}. Routine listings only.</small>
+  <a class="under" href="https://www.westcovina.gov/Calendar.aspx">View the full city calendar</a>
+</div>
+<script>
+  const zone = "America/Los_Angeles";
+  const date = new Intl.DateTimeFormat("en-US",{year:"numeric",month:"numeric",day:"numeric",timeZone:zone});
+  const refresh = () => {
+    const now = Date.now();
+    const daily = document.querySelector<HTMLAnchorElement>("#daily");
+    if (daily) { daily.href="https://www.westcovina.gov/Calendar.aspx"; daily.textContent="Today’s events"; }
+    for (const calendar of document.querySelectorAll<HTMLElement>("[data-community-calendar]")) {
+      const age = now - Date.parse(calendar.dataset.checkedAt || "");
+      const fresh = calendar.dataset.sourceStatus === "ok" && age >= -300000 && age < 86400000;
+      let count = 0, today = 0;
+      for (const el of calendar.querySelectorAll<HTMLElement>("[data-end]")) {
+        el.hidden = !fresh || !(Date.parse(el.dataset.end || "") > now);
+        if (!el.hidden) {
+          count++;
+          if (date.format(new Date(el.dataset.start || "")) === date.format(new Date(now))) today++;
+        }
+      }
+      const status = calendar.querySelector("[data-calendar-status]");
+      if (status) status.textContent = !fresh ? "Calendar refresh unavailable or out of date. Check the official calendar directly." : count ? "Times and locations from the City calendar. Confirm details before heading out." : "No eligible upcoming listings in the latest calendar check.";
+      if (daily && fresh && today) { daily.href="#events"; daily.textContent = today + " event" + (today===1 ? "" : "s") + " today"; }
+    }
+  };
+  refresh();
+  setInterval(refresh, 60000);
+</script>
+<style>
+  .community-calendar .event[hidden]{display:none!important}
+  .community-calendar .event{display:grid;grid-template-columns:48px 1fr;gap:.75rem;align-items:start;border-bottom:1px solid var(--line,#aaa);padding:.75rem 0;margin:0}
+  .community-calendar h3{font-size:1rem;margin:0}
+  .community-calendar .event p{font-size:.89rem;margin:.2rem 0}
+  .stamp{text-align:center;border:1px solid currentColor;border-radius:6px;padding:.25rem 0;line-height:1.15}
+  .stamp span,.stamp b{display:block}
+  .stamp span{font-size:.72rem;font-weight:800}
+  .stamp b{font-size:1.37rem}
+  .hint{font-size:.85rem;margin:.7rem 0 .3rem}
+  small{display:block;font-size:.78rem}
+  .under{display:block;margin-top:.75rem;text-decoration:underline}
+</style>
