@@ -1,28 +1,27 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 ---
-
-<MainLayout
-  title="StayJustin Newsletter Archive"
-  description="Read the StayJustin newsletter archive for West Covina news, City Hall coverage, and local updates."
-  canonical="https://www.stayjustin.com/newsletter/"
->
-  <section class="section">
-    <div class="container intro-block">
-      <h1 class="section-title">Newsletter Archive</h1>
-      <p class="intro-copy">
-        This page is the archive for StayJustin newsletter coverage and major local updates.
-      </p>
-      <p class="intro-copy">
-        For now, you can read the latest newsletter posts here:
-        <br />
-        <a href="https://stayjustin.substack.com" target="_blank" rel="noopener noreferrer">
-          Visit the StayJustin newsletter
-        </a>
-      </p>
-      <p class="intro-copy">
-        Over time, this archive can also link to major stories, weekly recaps, and featured West Covina coverage published on the site.
-      </p>
+<MainLayout title="StayJustin Weekly | West Covina news" description="Sign up for one free email each week covering West Covina." canonical="https://www.stayjustin.com/newsletter/">
+  <section class="weekly">
+    <strong>StayJustin Weekly</strong>
+    <h1>West Covina in your inbox</h1>
+    <p>Find out what City Council decided, which streets will close and what’s opening near you. Get one free email each week.</p>
+    <div class="kit-signup">
+      <script is:inline async data-uid="7c2d56b7ce" src="https://stay-justin.kit.com/7c2d56b7ce/index.js"></script>
     </div>
+    <small>Check your inbox to confirm. Unsubscribe anytime using the link in each issue. <a href="/privacy-policy/">Privacy policy</a></small>
+    <p class="fallback">Can’t see the form? <a href="https://stay-justin.kit.com/7c2d56b7ce">Sign up directly on Kit</a>.</p>
   </section>
 </MainLayout>
+<style>
+  .weekly { max-width: 42rem; margin: clamp(2rem,7vw,6rem) auto; padding: 1.5rem; color:#0f2a44; background:white; border-top:5px solid #1f74b7; line-height:1.55 }
+  strong { color:#155e96; text-transform:uppercase; letter-spacing:.1em }
+  h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:.5em 0 }
+  p { font-size:1.15rem }
+  .kit-signup { margin:1.5rem 0 .75rem }
+  .kit-signup :global(.formkit-submit) { background-color:#0f2a44 !important; font-weight:700 !important }
+  .kit-signup :global(.formkit-input) { font-size:1rem !important; border-color:#0f2a44 !important }
+  .kit-signup :global(:focus-visible) { outline:3px solid #1f74b7 !important; outline-offset:2px }
+  .fallback { font-size:.9rem }
+  a { color:#155e96; text-decoration:underline }
+</style>
