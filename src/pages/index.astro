@@ -129,17 +129,18 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
         <h2><a href="/west-covina-news/holiday-services-december-2026/">Your West Covina holiday services guide</a></h2>
         <p>Friday trash pickup shifts to Saturday on Christmas and New Year’s weeks. WCUSD winter break, library closures and City service contacts in one place.</p>
         <a class="under" href="/west-covina-news/holiday-services-december-2026/">Check holiday schedules</a>
+        <p data-editorial-expiry data-expires="2026-12-21T20:30:00-08:00" hidden={Date.now() >= Date.parse("2026-12-21T20:30:00-08:00")}><strong>Tonight, Dec. 21:</strong> Coffee with a Cop and District 1 community Q&amp;A, 6–8:30 p.m., Porto’s Bakery, 584 S. Sunset Ave. <a href="https://www.wcpd.org/social-media/">WCPD announcement</a> · <a href="https://www.westcovina.gov/calendar.aspx?EID=863">City calendar details</a>. Confirm before heading out.</p>
       </section>
       <script>
         const expireHolidayGuide = () => {
-          for (const el of document.querySelectorAll<HTMLElement>("[data-holiday-guide]")) {
+          for (const el of document.querySelectorAll<HTMLElement>("[data-holiday-guide], [data-editorial-expiry]")) {
             el.hidden = Date.now() >= Date.parse(el.dataset.expires || "");
           }
         };
         expireHolidayGuide();
         setInterval(expireHolidayGuide, 60000);
       </script>
-      <style>[data-holiday-guide][hidden] {display:none!important}</style>
+      <style>[data-holiday-guide][hidden], [data-editorial-expiry][hidden] {display:none!important}</style>
       <div class="pair" id="news">
         <article class="lead">
           <img
