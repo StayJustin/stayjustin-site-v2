@@ -1,0 +1,40 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+const title = "West Covina Holiday Services: Trash, Schools, Library and City Hall";
+const description = "December 2026 holiday guide for West Covina residents: Christmas and New Year’s trash delays, WCUSD winter break, library holiday hours and municipal service contacts.";
+---
+<MainLayout title={title + " | StayJustIn"} description={description} canonical="https://www.stayjustin.com/west-covina-news/holiday-services-december-2026/">
+  <section class="section"><div class="container"><article class="content">
+    <p class="page-kicker">Resident advisory</p>
+    <h1>{title}</h1>
+    <ArticleMetadata category="Resident advisory" published="December 21, 2026" author="StayJustIn" />
+    <p class="article-dek">Before you put your bins out, head to City Hall or make plans with the kids, here's what the official schedules say for Christmas and New Year's week.</p>
+    <p><strong>Checked December 21, 2026. Applies to December 21–January 3, 2027.</strong> Individual service updates can change; use the official links below.</p>
+    <h2 id="trash">Trash and recycling: Friday collections move to Saturday</h2>
+    <p>Athens Services' West Covina holiday policy delays collection by one day when Christmas or New Year's Day falls on a weekday. Both holidays fall on Fridays this season.</p>
+    <div class="table-wrap"><table><thead><tr><th>Normal pickup</th><th>Expected holiday pickup</th></tr></thead><tbody><tr><td>Friday, December 25</td><td>Saturday, December 26</td></tr><tr><td>Friday, January 1</td><td>Saturday, January 2</td></tr></tbody></table></div>
+    <p>Monday–Thursday residential routes should follow their normal schedules under that policy. Athens asks residents to set carts out the night before or by 6 a.m. on collection day. Confirm account-specific changes and tree recycling instructions on the <a href="https://athensservices.com/residential-services/west-covina/">official West Covina service page</a>.</p>
+    <h2 id="schools">West Covina Unified: winter break</h2>
+    <p>WCUSD's adopted 2026–27 calendar lists schools and district offices closed December 21–January 1. Classes are scheduled to resume Monday, January 4, 2027. This calendar applies to WCUSD; families in other school districts should check their own school calendar.</p>
+    <p><a href="https://resources.finalsite.net/images/v1739398987/wcusdorg/iqegyl9c7uuminw7rtqu/2026-2027SchoolCalendar-ADOPTED-02112025.pdf">Official adopted WCUSD calendar</a> · District office: <a href="tel:+16269394600">626-939-4600</a>.</p>
+    <h2 id="library">West Covina Library</h2>
+    <p>LA County Library's West Covina branch has announced early closing at 5 p.m. Thursday, December 24 and Thursday, December 31. It will be closed Friday, December 25 and Friday, January 1; digital library services remain available. Visit <a href="https://library.lacounty.gov/location/west-covina-library/">the branch page</a> for regular hours and updates.</p>
+    <h2 id="city-hall">City Hall and police services</h2>
+    <p>The City's published facilities listing gives regular City Hall hours as Monday–Thursday, 7:30 a.m.–5:30 p.m. The mid-management employment agreement provides for Christmas Day through New Year's Day closure of City Hall and most City departments and recognizes Christmas Eve when it falls Monday–Thursday. That indicates a holiday closure, but individual department schedules have not been independently confirmed; check <a href="https://www.westcovina.gov/Facilities/Facility/Details/City-Hall-25">City Hall's official page</a> or the <a href="https://www.westcovina.gov/">City website</a> before visiting. <a href="https://www.westcovina.gov/DocumentCenter/View/2912/Mid-Management-Employees-Association---MOU-2024-2028-PDF#page=27">Read the holiday provision.</a></p>
+    <p>WCPD operates every day. Its normal public-lobby schedule is 7:30 a.m.–5:30 p.m. weekdays, excluding City-observed holidays. Call <a href="tel:+16269398500">626-939-8500</a> for non-emergency assistance and confirm lobby availability before visiting. Call 911 for emergencies. <a href="https://www.wcpd.org/faq/">Official police FAQ</a>.</p>
+    <h2 id="street-sweeping">Street sweeping</h2>
+    <p>The City still publishes a suspension of street-sweeping warnings and citations during route reevaluation. That notice does not suspend unrelated parking rules, and sweepers may still operate. For the latest official guidance and the unresolved restart date, see our <a href="/accountability/street-sweeping/">street-sweeping tracker</a>.</p>
+    <p>For public events, visit the <a href="/events/">StayJustIn community calendar</a>. Private stores and individual businesses set their own holiday hours; those are not verified here.</p>
+  </article></div></section>
+  <style>
+    article.content {max-width: 860px; margin-inline:auto}
+    article.content p, article.content li, article.content td {line-height:1.65}
+    article.content h2 {margin-top: 1.8rem}
+    .table-wrap {overflow-x:auto}
+    table {width:100%;border-collapse:collapse}
+    th,td {padding:.7rem;border:1px solid #cbd5e1;text-align:left;vertical-align:top}
+    th {background:#e7f0f0;color:#142e35}
+    .source-note {font-size:.93rem}
+  </style>
+</MainLayout>
