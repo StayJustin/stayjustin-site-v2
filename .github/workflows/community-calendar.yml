@@ -2,7 +2,8 @@ name: Verify and refresh community calendar
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 13,19,1 * * *'
+    # Run every eight hours, away from the start of the hour (UTC).
+    - cron: '37 5,13,21 * * *'
   push:
     branches: [main]
     paths:
