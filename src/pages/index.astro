@@ -124,6 +124,23 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
         </a>
       </section>
       <TrashHolidayNotice />
+      <section class="side" data-holiday-guide data-expires="2027-01-04T00:00:00-08:00" hidden={Date.now() >= Date.parse("2027-01-04T00:00:00-08:00")}>
+        <p class="kicker">RESIDENT ADVISORY · DEC. 21–JAN. 3</p>
+        <h2><a href="/west-covina-news/holiday-services-december-2026/">Your West Covina holiday services guide</a></h2>
+        <p>Friday trash pickup shifts to Saturday on Christmas and New Year’s weeks. WCUSD winter break, library closures and City service contacts in one place.</p>
+        <a class="under" href="/west-covina-news/holiday-services-december-2026/">Check holiday schedules</a>
+        <p data-editorial-expiry data-expires="2026-12-21T20:30:00-08:00" hidden={Date.now() >= Date.parse("2026-12-21T20:30:00-08:00")}><strong>Tonight, Dec. 21:</strong> Coffee with a Cop and District 1 community Q&amp;A, 6–8:30 p.m., Porto’s Bakery, 584 S. Sunset Ave. <a href="https://www.wcpd.org/social-media/">WCPD announcement</a> · <a href="https://www.westcovina.gov/calendar.aspx?EID=863">City calendar details</a>. Confirm before heading out.</p>
+      </section>
+      <script>
+        const expireHolidayGuide = () => {
+          for (const el of document.querySelectorAll<HTMLElement>("[data-holiday-guide], [data-editorial-expiry]")) {
+            el.hidden = Date.now() >= Date.parse(el.dataset.expires || "");
+          }
+        };
+        expireHolidayGuide();
+        setInterval(expireHolidayGuide, 60000);
+      </script>
+      <style>[data-holiday-guide][hidden], [data-editorial-expiry][hidden] {display:none!important}</style>
       <div class="pair" id="news">
         <article class="lead">
           <img
@@ -163,6 +180,16 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
           </div>
           <div class="news">
             <article>
+              <p class="kicker">PUBLIC SAFETY</p>
+              <h3><a href="/west-covina-news/doj-lasd-west-covina-investigation/">California DOJ investigates fatal LASD shooting in West Covina</a></h3>
+              <p>The state announced its investigation December 14. It involves the Sheriff's Department, not WCPD.</p>
+            </article>
+            <article>
+              <p class="kicker">YOUR MONEY</p>
+              <h3><a href="/city-hall/december-15-2026-spending-breakdown/">Five Council spending decisions, explained</a></h3>
+              <p>What the contract ceilings, purchase orders and funding sources actually tell us.</p>
+            </article>
+            <article>
               <p class="kicker">CITY HALL &amp; GOVERNMENT</p>
               <h3><a href="/city-hall/december-3-2026-council-recap/">A new mayor: what the Council set in motion Dec. 3</a></h3>
               <p>Fire Station 1, street sweeping and the original forensic audit request — the meeting that started the new direction.</p>
@@ -187,8 +214,7 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
                 </a>
               </h3>
               <p>
-                What the Del Norte and City Yard proposals could mean for
-                neighborhoods along the same stretch.
+                Del Norte was approved; Council has requested reconsideration of the separate City Yard plan. Follow the evolving corridor impact.
               </p>
             </article>
             <article>
@@ -273,7 +299,7 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
           <p class="kicker">ACCOUNTABILITY TRACKER</p>
           <h2>City Hall Watch</h2>
           <ul id="issues" class="linklist">
-            <li><a href="/city-hall/december-15-2026-council-recap/#forensic-audit">Forensic audit request</a></li>
+            <li><a href="/accountability/forensic-audit-request/">Forensic audit request — what happens next</a></li>
             <li><a href="/city-hall/december-15-2026-council-recap/#farmers-market">Farmers’ Market permits</a></li>
             <li><a href="/city-hall/december-15-2026-council-recap/#city-attorney">City attorney transition</a></li>
             <li>
@@ -311,6 +337,8 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
             What the City budgets, what it spends and what residents get for it.
           </p>
           <div class="moneylinks">
+            <a href="/city-hall/december-15-2026-spending-breakdown/">December 15 spending decisions</a>
+            <a href="/accountability/forensic-audit-request/">Forensic audit request status</a>
             <a href="/accountability/budget-spending/">
               City budget &amp; spending
             </a>
@@ -354,6 +382,7 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
               <li>
                 <a href="/accountability/street-sweeping/">Street sweeping</a>
               </li>
+              <li><a href="/west-covina-news/holiday-services-december-2026/">2026 holiday service guide</a></li>
               <li>
                 <a href="https://www.westcovina.gov/183/Public-Records-Act-Requests">
                   Request public records

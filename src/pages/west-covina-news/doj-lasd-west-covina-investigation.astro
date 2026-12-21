@@ -1,0 +1,31 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ArticleMetadata from "../../components/ArticleMetadata.astro";
+const title = "California DOJ Investigating Fatal LASD Shooting in West Covina";
+const description = "California DOJ announced an investigation into a December 13, 2026 shooting involving the Los Angeles County Sheriff's Department in West Covina.";
+---
+<MainLayout title={title + " | StayJustIn"} description={description} canonical="https://www.stayjustin.com/west-covina-news/doj-lasd-west-covina-investigation/">
+  <section class="section"><div class="container"><article class="content">
+    <p class="page-kicker">Public safety brief</p>
+    <h1>{title}</h1>
+    <ArticleMetadata category="Public safety brief" published="December 21, 2026" author="StayJustIn" />
+    <p>The California Department of Justice announced December 14 that it opened an independent investigation of a fatal shooting that occurred in West Covina on December 13, 2026, involving the Los Angeles County Sheriff's Department (LASD).</p>
+    <p>The announcement says one person died. The state investigation is being conducted under Assembly Bill 1506. DOJ describes the information as preliminary and subject to change.</p>
+    <p><strong>Important distinction:</strong> The agency identified in the DOJ notice is LASD, not the West Covina Police Department. The fact that the incident occurred in West Covina does not make it a WCPD shooting.</p>
+    <p>DOJ says its investigation team will forward the matter to its Criminal Law Division for independent review when completed. No conclusion about the circumstances, responsibility or legality of the shooting is established by the announcement.</p>
+    <p>Anyone with relevant information may contact the California DOJ at <a href="tel:+19162102871">916-210-2871</a>.</p>
+    <h2>Sources</h2>
+    <ul><li><a href="https://oag.ca.gov/node/634316">California DOJ announcement, December 14, 2026</a></li><li><a href="https://oag.ca.gov/ois-incidents">DOJ officer-involved shooting investigation information</a></li></ul>
+    <p>StayJustIn will distinguish verified findings from initial reports as the investigation develops.</p>
+  </article></div></section>
+  <style>
+    article.content {max-width: 860px; margin-inline:auto}
+    article.content p, article.content li, article.content td {line-height:1.65}
+    article.content h2 {margin-top: 1.8rem}
+    .table-wrap {overflow-x:auto}
+    table {width:100%;border-collapse:collapse}
+    th,td {padding:.7rem;border:1px solid #cbd5e1;text-align:left;vertical-align:top}
+    th {background:#e7f0f0;color:#142e35}
+    .source-note {font-size:.93rem}
+  </style>
+</MainLayout>
