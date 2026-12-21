@@ -1,0 +1,43 @@
+---
+import snapshot from "../data/community-daily.json";
+const trash = snapshot.trash;
+const now = Date.now();
+const age = now - Date.parse(trash.checkedAt);
+const fresh = trash.status === "ok" && age >= -300000 && age < 86400000;
+const notices = fresh ? trash.notices.filter(notice => Date.parse(notice.expires) > now) : [];
+const date = new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"numeric",timeZone:"America/Los_Angeles"});
+---
+{notices.length > 0 && (
+  <aside class="service-notices" data-trash-checked={trash.checkedAt} aria-label="Holiday waste collection notices">
+    {notices.map(notice => (
+      <div data-trash-expires={notice.expires}>
+        <strong>Trash pickup · {notice.name} ({date.format(new Date(notice.date + "T12:00:00Z"))})</strong>
+        <p>{notice.weekdayDelay ? "Athens lists this as a holiday with a one-day collection delay. Check your regular collection day and holiday schedule." : "Athens says holidays falling on a weekend do not delay collection."} <a href={trash.url}>Official West Covina schedule</a>.</p>
+      </div>
+    ))}
+    <small>Provider policy verified {date.format(new Date(trash.checkedAt))}. Not an address-specific pickup confirmation.</small>
+  </aside>
+)}
+<script>
+  const expire = () => {
+    const now = Date.now();
+    for (const el of document.querySelectorAll<HTMLElement>("[data-trash-checked]")) {
+      const age = now - Date.parse(el.dataset.trashChecked || "");
+      let visible = 0;
+      for (const notice of el.querySelectorAll<HTMLElement>("[data-trash-expires]")) {
+        notice.hidden = !(age >= -300000 && age < 86400000 && Date.parse(notice.dataset.trashExpires || "") > now);
+        if(!notice.hidden) visible++;
+      }
+      el.hidden = visible === 0;
+    }
+  };
+  expire();
+  setInterval(expire, 60000);
+</script>
+<style>
+  .service-notices{display:grid;gap:.5rem;margin:-.5rem 0 1.25rem;padding:.85rem 1.15rem;background:var(--panel,#131c2b);border-left:3px solid var(--accent,#f5c571);border-radius:6px}
+  .service-notices p{font-size:.89rem;margin:.15rem 0}
+  .service-notices a{color:var(--link,#9ec6ff);text-decoration:underline}
+  .service-notices small{font-size:.76rem}
+  .service-notices[hidden],.service-notices [hidden]{display:none!important}
+</style>

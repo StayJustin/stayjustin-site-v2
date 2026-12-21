@@ -45,3 +45,5 @@ jobs:
           fi
       - name: Flag source failure after safe snapshot is published
         run: python -c "import json; assert json.load(open('src/data/community-daily.json'))['status'] == 'ok', 'Official calendar unavailable; listings withheld'"
+      - name: Flag provider policy failure
+        run: python -c "import json; assert json.load(open('src/data/community-daily.json'))['trash']['status'] == 'ok', 'Athens policy unavailable or changed; holiday reminders withheld'"

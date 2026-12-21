@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch official city calendars. Publish only strictly allowlisted routine listings."""
 import json, re, sys, urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -31,8 +31,8 @@ def clean(raw):
     p.close()
     return " ".join(unescape(" ".join(p.parts)).split())
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "StayJustIn community calendar refresh (https://www.stayjustin.com/contact/)", "Accept": "text/calendar"})
+def fetch(url, accept="text/calendar"):
+    req = urllib.request.Request(url, headers={"User-Agent": "StayJustIn community calendar refresh (https://www.stayjustin.com/contact/)", "Accept": accept})
     with urllib.request.urlopen(req, timeout=30) as response:
         if response.geturl().split("?")[0] != url.split("?")[0]:
             raise ValueError("unexpected redirect")
@@ -127,8 +127,48 @@ def refresh(now=None, fetcher=fetch):
     events = sorted((v for k,v in by_id.items() if k not in blocked), key=lambda v:v["start"]) if success else []
     return {"schemaVersion": 1, "checkedAt": checked, "status": "ok" if success else "error", "sources": sources, "events": events}
 
+ATHENS = "https://athensservices.com/residential-services/west-covina/"
+HOLIDAY_POLICY = "Holidays create a one-day delay in collection service. Athens Services observes the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Christmas Day If a holiday falls on a Saturday or Sunday, waste collection services will not be delayed."
+
+def holiday_dates(year):
+    may = date(year,5,31)
+    sept = date(year,9,1)
+    nov = date(year,11,1)
+    return [
+        ("New Year's Day", date(year,1,1)),
+        ("Memorial Day", may-timedelta(days=may.weekday())),
+        ("Independence Day", date(year,7,4)),
+        ("Labor Day", sept+timedelta(days=(-sept.weekday())%7)),
+        ("Thanksgiving", nov+timedelta(days=(3-nov.weekday())%7+21)),
+        ("Christmas Day", date(year,12,25)),
+    ]
+
+def trash_notice(raw, now):
+    # A narrow, exact-policy match; if the provider changes its wording or list,
+    # withhold the derived reminder until reviewed. Never infer street-specific service.
+    if HOLIDAY_POLICY not in clean(raw):
+        raise ValueError("Athens holiday policy changed or unavailable")
+    today = now.astimezone(ZONE).date()
+    result = []
+    for year in (today.year-1,today.year,today.year+1):
+        for name, holiday in holiday_dates(year):
+            # Show from seven days before through the Sunday following the holiday.
+            until = holiday + timedelta(days=6-holiday.weekday()+1)
+            if holiday-timedelta(days=7) <= today < until:
+                result.append({"name":name,"date":holiday.isoformat(),"weekdayDelay":holiday.weekday()<5,"expires":datetime.combine(until,datetime.min.time(),tzinfo=ZONE).isoformat()})
+    return result
+
+def refresh_trash(now, fetcher=lambda url: fetch(url, "text/html")):
+    try:
+        return {"status":"ok","checkedAt":now.isoformat(),"url":ATHENS,"notices":trash_notice(fetcher(ATHENS),now)}
+    except Exception as exc:
+        print(f"Athens holiday policy: {type(exc).__name__}",file=sys.stderr)
+        return {"status":"error","checkedAt":now.isoformat(),"url":ATHENS,"notices":[]}
+
 if __name__ == "__main__":
-    result = refresh()
+    now = datetime.now(timezone.utc)
+    result = refresh(now)
+    result["trash"] = refresh_trash(now)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Calendar check: {result['status']}; {len(result['events'])} allowlisted listings")

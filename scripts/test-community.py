@@ -30,5 +30,18 @@ class Tests(unittest.TestCase):
     def test_conflicting_details_block(self):
         x = r.refresh(NOW, lambda url: cal(event()) if "catID=24" in url else cal(event(end="20261221T130000")))
         self.assertEqual(x["events"], [])
+    def test_trash_weekday_and_expiry(self):
+        result = r.refresh_trash(NOW, lambda _:r.HOLIDAY_POLICY)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["notices"][0]["name"], "Christmas Day")
+        self.assertTrue(result["notices"][0]["weekdayDelay"])
+        self.assertEqual(result["notices"][0]["date"], "2026-12-25")
+        later = datetime(2026,12,28,20,tzinfo=timezone.utc)
+        self.assertNotIn("Christmas Day", [n["name"] for n in r.refresh_trash(later,lambda _:r.HOLIDAY_POLICY)["notices"]])
+    def test_trash_changed_policy_fails_closed(self):
+        self.assertEqual(r.refresh_trash(NOW,lambda _:"changed")["notices"], [])
+    def test_trash_weekend(self):
+        now = datetime(2027,7,3,20,tzinfo=timezone.utc)
+        self.assertFalse(r.refresh_trash(now,lambda _:r.HOLIDAY_POLICY)["notices"][0]["weekdayDelay"])
 if __name__ == "__main__":
     unittest.main()

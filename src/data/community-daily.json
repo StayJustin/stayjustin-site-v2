@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-21T02:43:01.936666+00:00",
+  "checkedAt": "2026-12-21T02:46:53.828687+00:00",
   "status": "ok",
   "sources": {
     "events": {
@@ -37,5 +37,18 @@
       "location": "Public Works - Maintenance Yard - 825 S Sunset Ave West Covina CA 91790",
       "url": "https://www.westcovina.gov/calendar.aspx?EID=865"
     }
-  ]
+  ],
+  "trash": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T02:46:53.828687+00:00",
+    "url": "https://athensservices.com/residential-services/west-covina/",
+    "notices": [
+      {
+        "name": "Christmas Day",
+        "date": "2026-12-25",
+        "weekdayDelay": true,
+        "expires": "2026-12-28T00:00:00-08:00"
+      }
+    ]
+  }
 }
