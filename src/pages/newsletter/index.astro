@@ -1,21 +1,21 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 const formId = import.meta.env.PUBLIC_KIT_FORM_ID;
-if (!/^\d+$/.test(formId ?? "")) throw new Error("Set PUBLIC_KIT_FORM_ID before publishing the signup page.");
+const ready = /^\d+$/.test(formId ?? "");
 ---
 <MainLayout title="StayJustin Weekly | West Covina news" description="Sign up for one free email each week covering West Covina." canonical="https://www.stayjustin.com/newsletter/">
   <section class="weekly">
     <strong>StayJustin Weekly</strong>
     <h1>West Covina in your inbox</h1>
     <p>Find out what City Council decided, which streets will close and what’s opening near you. Get one free email each week.</p>
-    <form method="post" action={`https://app.kit.com/forms/${formId}/subscriptions`}>
+    {ready ? <Fragment><form method="post" action={`https://app.kit.com/forms/${formId}/subscriptions`}>
       <label for="weekly-email">Email address</label>
       <div>
         <input id="weekly-email" name="email_address" type="email" autocomplete="email" required placeholder="you@example.com" />
         <button type="submit">Subscribe for free</button>
       </div>
     </form>
-    <small>Check your inbox to confirm. Unsubscribe anytime using the link in each issue. <a href="/privacy-policy/">Privacy policy</a></small>
+    <small>Check your inbox to confirm. Unsubscribe anytime using the link in each issue. <a href="/privacy-policy/">Privacy policy</a></small></Fragment> : <p>Signup is coming soon. <a href="/west-covina-news/">Read the latest West Covina news</a>.</p>}
   </section>
 </MainLayout>
 <style>
