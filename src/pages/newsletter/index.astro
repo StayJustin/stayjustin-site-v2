@@ -1,21 +1,16 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-const formId = import.meta.env.PUBLIC_KIT_FORM_ID;
-const ready = /^\d+$/.test(formId ?? "");
 ---
 <MainLayout title="StayJustin Weekly | West Covina news" description="Sign up for one free email each week covering West Covina." canonical="https://www.stayjustin.com/newsletter/">
   <section class="weekly">
     <strong>StayJustin Weekly</strong>
     <h1>West Covina in your inbox</h1>
     <p>Find out what City Council decided, which streets will close and what’s opening near you. Get one free email each week.</p>
-    {ready ? <Fragment><form method="post" action={`https://app.kit.com/forms/${formId}/subscriptions`}>
-      <label for="weekly-email">Email address</label>
-      <div>
-        <input id="weekly-email" name="email_address" type="email" autocomplete="email" required placeholder="you@example.com" />
-        <button type="submit">Subscribe for free</button>
-      </div>
-    </form>
-    <small>Check your inbox to confirm. Unsubscribe anytime using the link in each issue. <a href="/privacy-policy/">Privacy policy</a></small></Fragment> : <p>Signup is coming soon. <a href="/west-covina-news/">Read the latest West Covina news</a>.</p>}
+    <div class="kit-signup">
+      <script is:inline async data-uid="7c2d56b7ce" src="https://stay-justin.kit.com/7c2d56b7ce/index.js"></script>
+    </div>
+    <small>Check your inbox to confirm. Unsubscribe anytime using the link in each issue. <a href="/privacy-policy/">Privacy policy</a></small>
+    <p class="fallback">Can’t see the form? <a href="https://stay-justin.kit.com/7c2d56b7ce">Sign up directly on Kit</a>.</p>
   </section>
 </MainLayout>
 <style>
@@ -23,12 +18,10 @@ const ready = /^\d+$/.test(formId ?? "");
   strong { color:#155e96; text-transform:uppercase; letter-spacing:.1em }
   h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:.5em 0 }
   p { font-size:1.15rem }
-  form { margin:1.5rem 0 .75rem }
-  label,button { font-weight:700 }
-  div { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.4rem }
-  input,button { font-size:1rem; border:1px solid #0f2a44; border-radius:.4rem; padding:.9rem }
-  input { flex:2 1 15rem; min-width:0 }
-  button { flex:1 0 auto; background:#0f2a44; color:white; cursor:pointer }
-  button:hover { background:#155e96 }
+  .kit-signup { margin:1.5rem 0 .75rem }
+  .kit-signup :global(.formkit-submit) { background-color:#0f2a44 !important; font-weight:700 !important }
+  .kit-signup :global(.formkit-input) { font-size:1rem !important; border-color:#0f2a44 !important }
+  .kit-signup :global(:focus-visible) { outline:3px solid #1f74b7 !important; outline-offset:2px }
+  .fallback { font-size:.9rem }
   a { color:#155e96; text-decoration:underline }
 </style>
