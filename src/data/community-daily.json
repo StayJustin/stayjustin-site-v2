@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T02:50:59.736291+00:00",
+  "checkedAt": "2026-12-22T12:56:54.846509+00:00",
   "status": "ok",
   "sources": {
     "events": {
@@ -13,14 +13,6 @@
     }
   },
   "events": [
-    {
-      "id": "863",
-      "title": "Coffee with a Cop: Holiday Edition and a District 1 Community Q&A!",
-      "start": "2026-12-21T18:00:00-08:00",
-      "end": "2026-12-21T20:30:00-08:00",
-      "location": "Porto’s Bakery & Cafe – West Covina (Back patio near accessible parking) (584 S. Sunset Ave., West Covina, CA 91790) - 584 S. Sunset Ave., West Covina CA 91790",
-      "url": "https://www.westcovina.gov/calendar.aspx?EID=863"
-    },
     {
       "id": "868",
       "title": "28th Annual Dr. Martin Luther King Jr. Tribute",
@@ -40,7 +32,7 @@
   ],
   "trash": {
     "status": "ok",
-    "checkedAt": "2026-12-22T02:50:59.736291+00:00",
+    "checkedAt": "2026-12-22T12:56:54.846509+00:00",
     "url": "https://athensservices.com/residential-services/west-covina/",
     "notices": [
       {
