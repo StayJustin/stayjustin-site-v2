@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-25T01:43:21.810643+00:00",
+  "checkedAt": "2026-12-25T12:33:53.325513+00:00",
   "status": "ok",
   "sources": {
     "events": {
@@ -32,7 +32,7 @@
   ],
   "trash": {
     "status": "ok",
-    "checkedAt": "2026-12-25T01:43:21.810643+00:00",
+    "checkedAt": "2026-12-25T12:33:53.325513+00:00",
     "url": "https://athensservices.com/residential-services/west-covina/",
     "notices": [
       {
@@ -40,6 +40,12 @@
         "date": "2026-12-25",
         "weekdayDelay": true,
         "expires": "2026-12-28T00:00:00-08:00"
+      },
+      {
+        "name": "New Year's Day",
+        "date": "2027-01-01",
+        "weekdayDelay": true,
+        "expires": "2027-01-04T00:00:00-08:00"
       }
     ]
   }
