@@ -85,9 +85,9 @@ const benefits = [
         <a class="link" href={"mailto:" + email}>{email}</a>
       </div>
       <form method="post" data-subject={membershipFull ? "Private Pool Care | Waiting list" : "Private Pool Care | Evaluation request"}>
-        <label>Your name<input name="customer" autocomplete="name" required maxlength="70" pattern=".*\S.*"/></label>
+        <label>Your name<input name="customer" autocomplete="name" required maxlength="70" pattern=".*[^ ].*"/></label>
         <label>Email address<input name="reply" autocomplete="email" type="email" required maxlength="120"/></label>
-        <label>Neighborhood or ZIP code<input name="area" required maxlength="80" pattern=".*\S.*" placeholder="No street address needed"/></label>
+        <label>Neighborhood or ZIP code<input name="area" required maxlength="80" pattern=".*[^ ].*" placeholder="No street address needed"/></label>
         <label>About your pool (optional)<textarea name="notes" rows="4" maxlength="300" placeholder="Pool type, current condition or preferred afternoons"></textarea></label>
         <p>Review your request, then send it from your email app. This won’t subscribe you to StayJustin news. Please leave out gate codes and other access details.</p>
         <button class="btn" type="submit">Review email →</button>
