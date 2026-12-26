@@ -24,15 +24,18 @@ const description = "A living tracker for West Covina budget and spending questi
       <p class="page-kicker">Accountability Hub</p>
 
       <h1>Budget & Spending Watch</h1>
+      <RecordUpdate date="December 26, 2026" title="Correction: Engineering answered two of our three sewer questions"
+        paragraphs={["We left all three July 7 questions marked as awaiting a response. Associate Engineer Brian Cervantes replied on July 21. He explained why the City budgeted no new sewer projects for 2026–27 and said it would publish a repair plan after Council adoption. His reply left the target reserve question blank.","The roughly $21 million figure was a projected sewer fund balance. On December 26, we requested records showing how much the City aims to keep in reserve and how much is already committed."]}
+        href="#sewer-update" linkText="See what the City answered and what remains open" />
 
       <RecordUpdate date="December 21, 2026" title="Five December 15 decisions: contract authority is not money spent" paragraphs={["A five-year $2 million police equipping ceiling and four other authorizations total $3,485,718.46; substituting the initial ten-vehicle order gives $1,777,644.79. Neither is confirmed actual spending. Restricted funds, project appropriations and redevelopment obligations must be tracked separately.", "The existing adopted budget numbers below are projections. The revised FY 2026–27 first-quarter financial report is actual activity through September 30; the older FY 2025–26 mid-year figures are a different reporting period."]} href="/city-hall/december-15-2026-spending-breakdown/" linkText="Read the spending reconciliation" />
       <RecordUpdate date="November 11, 2026" title="Adopted FY 2026–27 budget: $148.43 million in planned expenditures" paragraphs={["Resolution No. 2026-44 confirms $162.04 million in projected citywide revenue, $148.43 million in budgeted expenditures, and a $107,896 projected General Fund increase after net transfers.", "The new breakdown below explains restricted funds, staffing changes, negative insurance fund balances, and why carried-forward capital project allocations cannot be compared directly with annual capital fund expenditures. These are adopted projections, not audited actuals."]} href="#adopted-budget-heading" linkText="Read the adopted budget analysis ↓" />
 
-      <RecordUpdate title="October records add funding holds and new spending questions" paragraphs={["The October 20 CIP reports Fire Station 1 replacement design on hold pending funds and Citrus/Cameron construction awaiting funding. New agenda requests include a $50,000 Altamira preliminary study and purchases for two grant-funded playground projects.", "The fire-dispatch report’s long numeric string is an account code, not a $110,502.32 budget cap. The proposed agreement also has extraordinary-cost exceptions to its ordinary annual rate limit. Vote outcomes and executed agreements still need verification.", "The sewer questions below are retained from earlier reporting. This update does not establish that the City has or has not answered them since the original entry."]} href="/city-hall/october-20-2026-agenda-report/" />
+      <RecordUpdate title="October records add funding holds and new spending questions" paragraphs={["The October 20 CIP reports Fire Station 1 replacement design on hold pending funds and Citrus/Cameron construction awaiting funding. New agenda requests include a $50,000 Altamira preliminary study and purchases for two grant-funded playground projects.", "The fire-dispatch report’s long numeric string is an account code, not a $110,502.32 budget cap. The proposed agreement also has extraordinary-cost exceptions to its ordinary annual rate limit. Vote outcomes and executed agreements still need verification."]} href="/city-hall/october-20-2026-agenda-report/" />
 
       <ArticleMetadata
         category="Budget / Public Spending"
-        updated="December 21, 2026 | December spending reconciliation"
+        updated="December 26, 2026 | Sewer reporting correction"
       />
 
       <section class="adopted-budget" aria-labelledby="adopted-budget-heading">
@@ -108,72 +111,52 @@ const description = "A living tracker for West Covina budget and spending questi
         ]}
       />
 
-      <section class="explainer-box">
-        <p class="explainer-kicker">Budget Watch Note</p>
-        <h2>Why I asked about the sewer charge</h2>
-        <p>
-          At the July 7 West Covina City Council meeting, I asked a question about the Citywide Sewer Service Charge. This was not because sewer reserves are automatically bad. Sewer systems are expensive, and cities do need money set aside for maintenance, emergencies, repairs, and future infrastructure work.
-        </p>
-        <p>
-          The reason I asked is because the staff report showed the sewer fund projected near $21 million, while also showing no major sewer capital improvement projects listed for FY 2026-27.
-        </p>
-        <p>
-          That raises a fair resident question: if the City is continuing to collect the sewer charge, what is the repair plan tied to that money?
-        </p>
-        <p>
-          The question is not simply why the City has reserves. The better question is what reserve level the City is targeting, what projects are being planned, and when residents will see a public sewer repair or upgrade schedule.
-        </p>
-        <p>
-          StayJustIn submitted the question to the City and will update this tracker if a response is provided.
-        </p>
+      <section class="explainer-box" id="sewer-update">
+        <p class="explainer-kicker">Sewer Fund 189</p>
+        <h2>What does the sewer charge pay for?</h2>
+        <p>On July 7, I asked why the City projected a sewer fund balance near $21 million while listing no major new sewer projects for 2026–27. I wanted to know which repairs residents could expect and when.</p>
+        <p>In a July 21 email to StayJustIn, Associate Engineer Brian Cervantes said staff were finishing projects the City had already budgeted. He said the City would use an updated Sewer Master Plan to prioritize future work and post it online after Council adoption.</p>
+        <p>The City issued its request for proposals on September 29 and received one proposal. On December 15, the Council approved items 1–7 together, 5–0, according to the meeting’s automated transcript. Item 2 authorized the City Manager to negotiate and execute a planning agreement with Engineering Resources of Southern California, Inc. for up to $431,525.</p>
+        <p>Staff projected work on the plan from February 2027 through January 2028. That timetable covers preparation of the plan. Individual repairs still need schedules and funding.</p>
+        <p><a href="https://swagit-attachments.granicus.com/uploads/video/agenda_file/412735/AGENDApacket__12-15-26_0435_857_WC.pdf#page=70">December 15 staff report, Item 2</a> · <a href="https://westcovinaca.new.swagit.com/play/412735/4880">Consent vote</a> · <a href="https://westcovinaca.new.swagit.com/videos/412735/transcript">Automated transcript</a></p>
       </section>
 
-      <WhatWeKnow
-        items={[
-          "StayJustIn submitted written questions to the City on July 7, 2026 regarding the Citywide Sewer Service Charge and the sewer fund reserve.",
-          "The question currently being tracked is why the sewer fund is projected near $21 million while no major sewer capital improvement projects were listed for FY 2026-27.",
-          "This page will also track related public spending questions involving emergency repairs, budget amendments, grants, contracts, assessment districts, and service costs.",
-          "StayJustIn is treating this as an ongoing accountability file rather than a one-time article."
-        ]}
-      />
-
-      <WhatWeDontKnow
-        items={[
-          "The City's target reserve level for the sewer fund has not yet been confirmed to StayJustIn.",
-          "The public sewer repair or upgrade plan tied to the projected reserve has not yet been confirmed to StayJustIn.",
-          "It is not yet clear when future sewer capital projects are expected or why none were listed for FY 2026-27.",
-          "Related spending questions involving Fire Station 3, street sweeping implementation, grants, and contracts will be added as records are reviewed."
-        ]}
-      />
-
-      <QuestionsResidentsShouldAsk
-        questions={[
-          "What is the City's target reserve level for the sewer fund?",
-          "Why are no major sewer capital improvement projects listed for FY 2026-27 if the fund is projected near $21 million?",
-          "Will the City provide residents with a sewer repair or upgrade plan showing future work?",
-          "Which funds are restricted, which are flexible, and which can only be used for specific purposes?",
-          "How are emergency repairs, grants, contracts, and assessment districts reported back to residents after approval?",
-          "What public dashboard or recurring report could help residents track spending after Council votes?"
-        ]}
-      />
+      <WhatWeKnow items={[
+        "Engineering explained the budget decision and committed to posting the plan after adoption.",
+        "The Council authorized a planning agreement. The amount authorized is a ceiling on professional services."
+      ]} />
+      <WhatWeDontKnow items={[
+        "The July reply left the target reserve amount unanswered. How much of the projected balance is already committed to earlier projects?",
+        "We have yet to verify a signed agreement, payments or an adopted schedule for repairs."
+      ]} />
+      <QuestionsResidentsShouldAsk questions={[
+        "How much does the City intend to keep for emergencies, and how did it choose that amount?",
+        "Which previously funded projects are still underway?",
+        "When can residents review proposed repair priorities before the Council adopts the plan?"
+      ]} />
 
       <AccountabilityTracker
         title="Budget & Spending Follow-Up Tracker"
         items={[
           {
-            question: "Has the City confirmed the target sewer fund reserve level?",
+            question: "Has the City identified a target sewer reserve?",
             status: "pending",
-            note: "Question submitted July 7, 2026. Awaiting City response."
+            note: "Engineering’s July 21 response left this question unanswered."
           },
           {
-            question: "Has the City explained why no major sewer capital projects were listed for FY 2026-27?",
-            status: "pending",
-            note: "Question submitted July 7, 2026. Awaiting City response."
+            question: "Why did the City budget no new sewer projects for 2026–27?",
+            status: "answered",
+            note: "Engineering said previously funded projects were underway and the new plan would guide future work."
           },
           {
-            question: "Has the City provided a public sewer repair or upgrade plan?",
+            question: "Will residents be able to see the repair plan?",
+            status: "answered",
+            note: "Engineering said the City would post it online after Council adoption."
+          },
+          {
+            question: "Has the Council adopted the plan and has the City posted it?",
             status: "pending",
-            note: "Question submitted July 7, 2026. Awaiting City response."
+            note: "Staff estimated January 2028 for completion of the planning work."
           },
           {
             question: "Has the City connected major spending items to plain-English resident impact?",

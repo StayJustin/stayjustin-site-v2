@@ -22,7 +22,7 @@ const auditAreas = [
   ["11. Audit Committee", "Access to records, authority and effectiveness"],
   ["12. City-owned property", "Leases, rental agreements and financial arrangements"],
   ["13. Uncollected revenue", "Outstanding payments, reimbursements and money potentially recoverable"],
-  ["14. City Council*", "Council expenditures, reportedly added during the meeting"],
+  ["14. City Council*", "Council expenditures, added during the meeting"],
 ];
 const consentItems = [
   ["Fire station roof replacement contract", "$371,080"],
@@ -54,7 +54,7 @@ const tracker = [
       <article class="recap">
         <p class="page-kicker">City Hall · December 15 regular meeting</p>
         <h1>{title}</h1>
-        <ArticleMetadata category="Council recap" published="December 18, 2026" updated="December 21, 2026" author="Justin Harvey" />
+        <ArticleMetadata category="Council recap" published="December 18, 2026" updated="December 26, 2026" author="Justin Harvey" />
         <p class="lead">A new mayor, a new direction, and a growing list of questions that deserve answers.</p>
         <figure class="recap-photo">
           <img src="/home/city-hall.jpg" alt="West Covina City Hall" width="1536" height="1142" fetchpriority="high" />
@@ -92,9 +92,9 @@ const tracker = [
         <div class="metrics"><div><small>Reported vote*</small><strong>5–0</strong><span>Request approved</span></div><div><small>Reported areas of review*</small><strong>14</strong><span>Expanded from 13</span></div></div>
         <p>Remember the <a href="/city-hall/december-3-2026-council-recap/">December 3 special meeting</a> when the Council agreed to bring forward a forensic audit request?</p>
         <p>Well, it came back. And this time, it was an actual agenda item.</p>
-        <p>The Council reportedly voted unanimously to proceed with a letter asking California Assemblymember Blanca Rubio and State Senator Susan Rubio to sponsor a request for an independent forensic audit through the Joint Legislative Audit Committee.*</p>
-        <p>The original proposal contained 13 areas of investigation. A 14th area covering Council expenditures was reportedly added unanimously.*</p>
-        <p class="disclaimer">* The published meeting recap reports the 5–0 vote and the added 14th subject. The original 13 subjects are documented in the agenda packet; the final signed letter, amendment wording and official roll call remain to be verified.</p>
+        <p>The Council voted unanimously to proceed with a letter asking California Assemblymember Blanca Rubio and State Senator Susan Rubio to sponsor a request for an independent forensic audit through the Joint Legislative Audit Committee.*</p>
+        <p>The original proposal contained 13 areas of investigation. A 14th area covering Council expenditures was added unanimously.*</p>
+        <p class="disclaimer">* December 26 update. The City’s automated meeting transcript records a 5–0 vote on the <a href="https://westcovinaca.new.swagit.com/play/412735/8290">Council spending amendment</a> and another 5–0 vote on the <a href="https://westcovinaca.new.swagit.com/play/412735/8500">amended letter on City letterhead</a>. We asked for the signed letter and dated proof of transmission. Approved minutes, delivery and state action remain unverified.</p>
         <h3>What’s on the list for financial review?</h3>
         <div class="table-wrap" role="region" aria-label="Proposed audit areas" tabindex="0"><table><thead><tr><th scope="col">Area</th><th scope="col">What the proposed audit would examine</th></tr></thead><tbody>{auditAreas.map(([area, scope]) => <tr><th scope="row">{area}</th><td>{scope}</td></tr>)}</tbody></table></div>
         <p>The original audit proposal identifies two particular starting priorities: legal expenditures and the financial accounting of the Moon Festival and Boba Fest.</p>
@@ -121,7 +121,8 @@ const tracker = [
           <li><strong>February 7, 2017:</strong> The City enters into a facility-use agreement with Amy Arnold of Farmers Market and Local Community Events.</li>
           <li><strong>December 15, 2026:</strong> Staff reports that the facility-use agreement has expired and no subsequent Planning applications or permits are on file.</li>
         </ul>
-        <p>The market remains identified by city staff as an active Farmers’ Market.</p>
+        <p><strong>December 26 clarification:</strong> The planning and facility-use records tell only part of the story. In the <a href="https://westcovinaca.new.swagit.com/play/412735/6830">December 15 discussion</a>, Fire Department staff said the vendor was current on its fire permit for the year and planned to meet again in January. That statement addresses fire permitting only. The broader authority for continued operations remains an open records question.</p>
+        <p>StayJustIn received an online submission receipt on December 15 for the market’s authorizations, insurance, street closures and fees. On December 26 we asked the Clerk to confirm the request was logged and provide its number.</p>
         <p>Now, before somebody thinks I’m declaring war on tomatoes, let me explain.</p>
         <p>I support farmers’ markets, local businesses, community gatherings and opportunities for residents to come together. The issue isn’t whether somebody should be selling strawberries on Saturday morning.</p>
         <p>The issue is whether the same rules are being applied consistently throughout our city.</p>
@@ -164,10 +165,10 @@ const tracker = [
         <p class="disclaimer">* The retirement recognition and career history are confirmed by official records (updated December 20). The recruitment-request roll call is reported in the supplementary meeting recap; confirm the official vote and final recruitment language when available. No final hiring procedure was adopted through this agenda request.</p>
 
         <h2 id="consent-calendar">6. Seven Items, One Vote</h2>
-        <p>All seven consent calendar items passed unanimously, according to StayJustIn’s firsthand meeting notes.* If you blinked, you might have missed some fairly substantial financial decisions.</p>
+        <p>All seven consent calendar items passed unanimously, according to StayJustIn’s meeting notes and the City’s automated transcript.* If you blinked, you might have missed some fairly substantial financial decisions.</p>
         <p>Here’s what was approved, based on the agenda packet and the meeting vote.</p>
         <div class="table-wrap" role="region" aria-label="Consent calendar amounts" tabindex="0"><table><thead><tr><th scope="col">Item</th><th scope="col">Financial amount</th></tr></thead><tbody>{consentItems.map(([item, amount]) => <tr><th scope="row">{item}</th><td>{amount}</td></tr>)}</tbody></table></div>
-        <p>* The seven-item vote is based on firsthand observation; official approved minutes are not yet verified. These figures represent different types of expenditures, obligations and authorizations. They should not simply be added together and presented as new General Fund spending.</p>
+        <p>* The <a href="https://westcovinaca.new.swagit.com/play/412735/4880">consent roll call</a> covers items 1–7. We have not yet verified approved minutes. These figures represent different types of expenditures, obligations and authorizations. They should not simply be added together and presented as new General Fund spending.</p>
         <p><strong>December 21 financial follow-up:</strong> The five principal contract and purchase figures total $3,485,718.46 using the full five-year police agreement ceiling, or $1,777,644.79 using the initial ten-vehicle order instead. Neither is actual spending. The redevelopment obligations and estimated project budgets are separate. <a href="/city-hall/december-15-2026-spending-breakdown/">Read the reconciled spending breakdown, including funding sources and open questions.</a></p>
         <h3>Fire station roof repairs</h3>
         <p>Best Contracting Services received the construction contract for Project No. 27001, identified in the packet as the Fire Station No. 123 Roof Replacement and Improvements Project.</p>
@@ -175,7 +176,7 @@ const tracker = [
         <p class="disclaimer">* The completion date is a staff estimate, not a guaranteed finish date.</p>
         <p>Considering the ongoing discussions surrounding our aging fire facilities, this is a necessary infrastructure improvement. A leaking roof doesn’t particularly care who’s sitting in the mayor’s chair.</p>
         <h3>Sewer infrastructure</h3>
-        <p>Engineering Resources of Southern California received a $431,525 professional services contract to develop a comprehensive Sewer Master Plan. The plan will evaluate infrastructure conditions, capacity, future demand and necessary improvements.</p>
+        <p>The Council authorized the City Manager to negotiate and execute a professional services agreement with Engineering Resources of Southern California for up to $431,525 to develop a comprehensive Sewer Master Plan. <a href="/accountability/budget-spending/#sewer-update">Read the corrected sewer fund timeline.</a> The plan will evaluate infrastructure conditions, capacity, future demand and necessary improvements.</p>
         <p>One proposal was received. Staff determined that the firm met the requirements and that its proposed fees were reasonable. Funding comes from the sewer fund, Fund 189. The total project planning budget is estimated at $474,677.50, including project management.</p>
         <p>Not the most exciting topic until something backs up into your house. Then suddenly, everybody becomes interested in sewer infrastructure.</p>
         <h3>Police vehicle equipment</h3>
