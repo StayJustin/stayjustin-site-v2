@@ -1,0 +1,202 @@
+---
+import { membershipFull } from "../data/pool-care";
+const title = "StayJustin Private Pool Care | West Covina, CA";
+const photo = "https://images.unsplash.com/photo-1763479142525-1a3b1f7800c2?auto=format&fit=crop&q=85&w=";
+const action = membershipFull ? "Join the Waiting List" : "Request a Pool Evaluation";
+const status = membershipFull ? "Membership full · Waiting list open" : "Accepting evaluation requests";
+const email = "justin@stayjustin.com";
+const benefits = [
+  ["A plan for your pool", "We’ll walk through the equipment together and talk about how you use the pool. I take on routine maintenance once any necessary repairs are complete."],
+  ["One technician every week", "I test and balance the water, skim the surface, empty baskets, brush the walls and vacuum the floor. I also check the equipment for visible changes."],
+  ["A report after every visit", "You’ll get the readings, the work I completed and anything worth watching. If I spot a problem, I’ll explain what I saw and what I recommend."],
+  ["Extra visits when plans change", "Hosting a party or cleaning up after a windy day? Members can request an extra stop at a reduced fee. I’ll confirm timing and cost before I come by."]
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="Weekly residential pool care in West Covina with Justin Harvey. Personal maintenance plans, email reports and extra visits for members." />
+  <link rel="canonical" href="https://www.stayjustin.com/private-pool-care/" />
+  <meta property="og:image" content={photo + "1400"} />
+  <meta property="og:title" content={title} />
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="#top" class="logo">Stay<span>Justin</span></a>
+    <a href="/">Back to StayJustin news ↗</a>
+  </div></header>
+  <main id="top">
+    <section class="hero">
+      <img src={photo + "1800"} srcset={[720,1200,1800,2400].map(w => photo + w + " " + w + "w").join(", ")} sizes="100vw" alt="A backyard swimming pool framed by palm trees" fetchpriority="high" />
+      <div class="wrap">
+        <p class="label">West Covina, California</p>
+        <h1>Private<br/>Pool Care</h1>
+        <p class="lead">One dedicated technician. A weekly plan for your pool and an email after every visit.</p>
+        <a class="btn" href="#membership">{action} <span aria-hidden="true">↓</span></a>
+        <p class="status">{status}</p>
+      </div>
+    </section>
+    <aside>Justin Harvey, owner of StayJustin, operates this service independently. Membership has no influence on editorial coverage.</aside>
+    <section class="wrap grid space">
+      <div>
+        <p class="label">Meet your technician</p>
+        <h2>Hi, I’m Justin.</h2>
+        <p>I clean pools professionally. Here in West Covina, I keep my own route small so I can get to know each backyard. I want to know where the leaves collect, how your equipment usually sounds and when you’re planning to have everyone over.</p>
+        <p>When you have a question, you’ll talk directly to me. I’m the one who comes back each week.</p>
+        <a class="link" href="#report">See a sample email report ↓</a>
+      </div>
+      <ol>{benefits.map(([name, copy]) => <li><h3>{name}</h3><p>{copy}</p></li>)}</ol>
+    </section>
+    <section id="report">
+      <div class="wrap grid space">
+        <div>
+          <p class="label">Sample service report</p>
+          <h2>What lands in<br/>your inbox.</h2>
+          <p>Here’s an example of the email I send after a visit. You can reply directly to ask a question or request an extra stop.</p>
+        </div>
+        <article>
+          <div class="label">StayJustin Private Pool Care</div>
+          <h3>Your Tuesday pool visit</h3>
+          <small>From Justin Harvey · Tuesday, 2:15 pm</small>
+          <hr/>
+          <p>Hi Alex,</p>
+          <p>I cleared leaves from the deep end, skimmed the surface, brushed the walls, vacuumed and emptied both baskets.</p>
+          <dl>
+            <div><dt>Free chlorine</dt><dd>3.0 ppm</dd></div>
+            <div><dt>pH</dt><dd>7.5</dd></div>
+            <div><dt>Total alkalinity</dt><dd>90 ppm</dd></div>
+          </dl>
+          <p><strong>Equipment</strong> · The pump ran quietly. Filter pressure was up slightly from last week. I’ll check it again next Tuesday.</p>
+          <p>If you’d like a touch-up before Saturday’s party, reply and I’ll check my Friday schedule.</p>
+          <em>Justin</em>
+        </article>
+      </div>
+    </section>
+    <section class="wrap grid space" id="membership">
+      <div>
+        <p class="label">{status}</p>
+        <h2>{action}</h2>
+        <p>{membershipFull ? "I’ll keep your request on my waiting list and reach out when a spot opens in your neighborhood. You can email me to leave the list at any time." : "Tell me a little about your pool. I’ll check whether you’re on my West Covina route and email you to arrange an equipment evaluation. We’ll agree on a plan and price before service starts."}</p>
+        <p><strong>West Covina homes</strong><br/>Monday–Friday · Noon–5 pm</p>
+        <a class="link" href={"mailto:" + email}>{email}</a>
+      </div>
+      <form method="post" data-subject={membershipFull ? "Private Pool Care | Waiting list" : "Private Pool Care | Evaluation request"}>
+        <label>Your name<input name="customer" autocomplete="name" required maxlength="70" pattern=".*\S.*"/></label>
+        <label>Email address<input name="reply" autocomplete="email" type="email" required maxlength="120"/></label>
+        <label>Neighborhood or ZIP code<input name="area" required maxlength="80" pattern=".*\S.*" placeholder="No street address needed"/></label>
+        <label>About your pool (optional)<textarea name="notes" rows="4" maxlength="300" placeholder="Pool type, current condition or preferred afternoons"></textarea></label>
+        <p>Review your request, then send it from your email app. This won’t subscribe you to StayJustin news. Please leave out gate codes and other access details.</p>
+        <button class="btn" type="submit">Review email →</button>
+        <div id="draft" hidden>
+          <h3 tabindex="-1">Your email is ready to review</h3>
+          <p>Send to <strong>{email}</strong>. If your email app doesn’t open, copy the text below and send it manually.</p>
+          <textarea aria-label="Email draft" readonly rows="8"></textarea>
+          <a class="btn" id="send">Open email app ↗</a>
+          <button type="button" id="copy">Copy email text</button>
+          <div role="status"></div>
+        </div>
+      </form>
+      <noscript><style>form{display:none}</style>Please email Justin directly with your name and neighborhood to request a place.</noscript>
+    </section>
+  </main>
+  <footer><div class="wrap bar">
+    <span>StayJustin Private Pool Care · West Covina</span>
+    <a href="https://unsplash.com/photos/fDFWeQaHx9A">Photo by Shoham Avisrur on Unsplash</a>
+  </div></footer>
+  <script is:inline define:vars={{email}}>
+    const form = document.querySelector('form');
+    const draft = document.querySelector('#draft');
+    const preview = draft.querySelector('textarea');
+    const feedback = draft.querySelector('[role=status]');
+    const send = document.querySelector('#send');
+    form.addEventListener('input', () => {
+      draft.hidden = true;
+      feedback.textContent = '';
+      send.removeAttribute('href');
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const body = ['Hi Justin,', '', form.dataset.subject.endsWith('list')
+        ? 'Please add me to the waiting list and contact me when a spot opens.'
+        : 'I’d like to arrange a pool evaluation.', '',
+        'Name: ' + data.get('customer').trim(),
+        'Email: ' + data.get('reply').trim(),
+        'Neighborhood or ZIP: ' + data.get('area').trim(),
+        data.get('notes').trim()].join('\r\n');
+      preview.value = form.dataset.subject + '\r\n\r\n' + body;
+      send.href = 'mailto:' + email + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(body);
+      draft.hidden = false;
+      draft.querySelector('h3').focus();
+    });
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(preview.value);
+        feedback.textContent = 'Copied. Paste into an email and send it to ' + email + '.';
+      } catch {
+        preview.focus();
+        preview.select();
+        feedback.textContent = 'Text selected. Use Copy on your device.';
+      }
+    });
+  </script>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f8f7f1;color:#102c38;font:1.05rem/1.62 system-ui,sans-serif}
+  .wrap{width:min(1120px,89%);margin:auto}
+  header,footer,#report,.hero{background:#0c1d2b;color:white}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;font-size:.88rem}
+  a{color:inherit;text-underline-offset:4px}
+  .logo{font:bold 1.6rem Georgia;text-decoration:none}
+  .logo span,.hero .label,#report .label{color:#f5c571}
+  .hero{position:relative;isolation:isolate;padding:clamp(4rem,8vw,8rem) 0}
+  img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#051c2ef5,#062132b8 38%,transparent 85%)}
+  .label{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:#00665f;margin:0}
+  h1,h2,h3,em{font:normal 3rem/1.04 Georgia,serif;letter-spacing:-.035em;margin:.35em 0}
+  h1{font-size:clamp(4rem,8vw,7.6rem);line-height:.94;margin:.23em 0}
+  h2{font-size:clamp(2.5rem,4.8vw,4.2rem)}
+  h3,em{font-size:1.65rem}
+  .lead{max-width:26rem;font-size:1.22rem;margin-bottom:2rem}
+  button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:1rem;padding:1rem 1.3rem;font:700 .98rem system-ui;text-decoration:none;background:#f5c571;color:#102536;border:none;border-radius:6px;cursor:pointer}
+  .btn:hover,button:hover{background:#ffdf9d}
+  .status{font-size:.92rem;margin:1rem 0 0}
+  .status:before{content:"";display:inline-block;background:#83e3d3;width:.55rem;height:.55rem;border-radius:50%;margin-right:.6rem}
+  aside{text-align:center;background:#dceee9;padding:1.2rem 6%;font-size:.91rem}
+  .space{padding-block:clamp(3.3rem,7vw,7rem)}
+  .grid{display:grid;grid-template-columns: .9fr 1.1fr;gap:9%;align-items:start}
+  .link{color:#00665f;font-weight:bold;overflow-wrap:anywhere}
+  ol{margin:0;list-style:decimal-leading-zero;padding-left:2rem}
+  li{border-top:1px solid #adc6c4;padding:.65rem 0 .4rem .8rem}
+  li::marker{color:#00746e;font:bold .9rem system-ui}
+  li p{margin:.65rem 0 1rem}
+  #report{background:#103a50}
+  article,form{min-width:0;border-radius:14px;background:white;color:#102c38;padding:clamp(1.3rem,3vw,3rem);box-shadow:0 14px 48px #05192814;font-size:.98rem}
+  #report article .label{color:#00665f}
+  article h3{font-size:2rem}
+  hr{border:none;border-top:1px solid #cadad7;margin:1.3rem 0}
+  dl{background:#eaf6f4;padding:1rem}
+  dl div{display:flex;justify-content:space-between;gap:.4rem}
+  dd{margin:0;font-weight:bold}
+  label{display:block;font-weight:650}
+  input,textarea{display:block;font:normal 1rem/1.5 system-ui;width:100%;margin:.4rem 0 1.15rem;border:1px solid #849a9f;border-radius:5px;padding:.75rem;color:inherit;resize:vertical}
+  form p{font-size:.9rem;overflow-wrap:anywhere}
+  #draft{margin-top:2rem}
+  #copy{background:transparent;text-decoration:underline}
+  :focus-visible{outline:3px solid #2e9bd2;outline-offset:4px}
+  @media(max-width:760px){
+    .grid{grid-template-columns:100%;gap:2rem}
+    .hero:after{background:linear-gradient(0deg,#051c2ef5,#051c2e96 75%,#051c2e66)}
+    .bar{font-size:.78rem}
+    .logo{font-size:1.35rem}
+    footer .bar{display:grid}
+    .btn{padding:.95rem;gap:.5rem;font-size:.92rem}
+    dl{font-size:.89rem;padding:.7rem}
+  }
+</style>
