@@ -1,0 +1,61 @@
+name: Refresh StayJustIn Daily Brief
+on:
+  workflow_dispatch:
+  schedule:
+    # Three daily checks, spaced apart from the community calendar workflow.
+    - cron: '17 6,14,22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-brief.yml'
+      - 'scripts/refresh-daily-brief.py'
+      - 'scripts/test-daily-brief.py'
+permissions:
+  contents: write
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: python scripts/test-daily-brief.py
+      - run: python scripts/refresh-daily-brief.py
+      - run: npm ci
+      - run: npm run check:links
+      - run: npm run test:seo
+      - run: npm run build
+      - name: Publish source-checked snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/daily-brief.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh West Covina Daily Brief"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+            done
+            exit 1
+          fi
+      - name: Flag sources that failed (failed data is withheld)
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open('src/data/daily-brief.json'))
+          failed = [k for k in ('weather','weatherAlerts','cityAlerts') if d[k]['status'] != 'ok']
+          if failed:
+              raise SystemExit('Sources unavailable: ' + ', '.join(failed))
+          PY

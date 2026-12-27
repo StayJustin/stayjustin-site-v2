@@ -1,6 +1,7 @@
 ---
 import "../styles/home.css";
 import CommunityCalendar from "../components/CommunityCalendar.astro";
+import DailyBrief from "../components/DailyBrief.astro";
 import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
 ---
 
@@ -62,6 +63,7 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
       <div class="wrap navlinks">
         <a href="#top">Home</a>
         <a href="#news">News</a>
+        <a href="/daily-brief/">Daily Brief</a>
         <a href="#events">Events</a>
         <a href="#community">Community</a>
         <div class="wide">
@@ -102,27 +104,7 @@ import TrashHolidayNotice from "../components/TrashHolidayNotice.astro";
       <div id="results" aria-live="polite"></div>
     </dialog>
     <main class="wrap" id="content">
-      <section class="today" id="today">
-        <div>
-          <h2>West Covina Today</h2>
-          <small data-date></small> · <small data-clock></small>
-        </div>
-        <div class="weatherlinks">
-          <a href="https://forecast.weather.gov/MapClick.php?lat=34.0686&amp;lon=-117.9390">
-            Weather &amp; alerts
-          </a>
-          <a href="https://www.airnow.gov/">Air quality</a>
-          <a href="https://www.westcovina.gov/517/Street-Sweeping">Sweeping &amp; parking</a>
-          <a href="https://athensservices.com/residential-services/west-covina/">Trash &amp; holiday schedules</a>
-          <a href="https://www.westcovina.gov/AlertCenter.aspx">Official city alerts</a>
-          <a href="https://www.westcovina.gov/Calendar.aspx" id="daily">
-            Today’s events
-          </a>
-        </div>
-        <a class="update" href="/events/">
-          Community calendar
-        </a>
-      </section>
+      <div id="today"><DailyBrief compact /></div>
       <TrashHolidayNotice />
       <section class="side" data-holiday-guide data-expires="2027-01-04T00:00:00-08:00" hidden={Date.now() >= Date.parse("2027-01-04T00:00:00-08:00")}>
         <p class="kicker">RESIDENT ADVISORY · DEC. 21–JAN. 3</p>
