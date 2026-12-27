@@ -1,0 +1,130 @@
+---
+import brief from "../data/daily-brief.json";
+const { compact = false } = Astro.props;
+const now = Date.now();
+const zone = "America/Los_Angeles";
+const fullDate = new Intl.DateTimeFormat("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric", timeZone:zone });
+const checkedDate = new Intl.DateTimeFormat("en-US", { month:"short", day:"numeric", hour:"numeric", minute:"2-digit",timeZone:zone,timeZoneName:"short" });
+const periodDate = new Intl.DateTimeFormat("en-US",{weekday:"short", month:"short", day:"numeric",timeZone:zone});
+const periodTime = new Intl.DateTimeFormat("en-US",{hour:"numeric", timeZone:zone});
+const isFresh = (source:{status:string;checkedAt:string}) => source.status==="ok" && now-Date.parse(source.checkedAt)>=-300000 && now-Date.parse(source.checkedAt)<86400000;
+const forecast = isFresh(brief.weather) ? brief.weather.items.filter(p=>Date.parse(p.end)>now).slice(0,compact?2:4) : [];
+const weatherAlerts = isFresh(brief.weatherAlerts) ? brief.weatherAlerts.items.filter(p=>Date.parse(p.expires)>now) : [];
+const cityAlerts = isFresh(brief.cityAlerts) ? brief.cityAlerts.items : [];
+const reading = [
+  {title:"The week in West Covina",text:"Catch up on City Hall developments and upcoming decisions.",href:"/city-hall/"},
+  {title:"Plan your week",text:"Find upcoming community events and public meetings.",href:"/events/"},
+  {title:"Follow the money",text:"Explore our reporting on local budgets and spending.",href:"/city-hall/december-15-2026-spending-breakdown/"},
+  {title:"Development watch",text:"Review housing and development coverage in West Covina.",href:"/development/"},
+  {title:"Accountability watch",text:"Follow ongoing questions and public-records coverage.",href:"/accountability/"},
+  {title:"Weekend plans",text:"Find community events and explore upcoming activities.",href:"/events/"},
+  {title:"Community spotlight",text:"Tell us about a local business, neighbor or volunteer worth recognizing.",href:"/contact/"},
+];
+const weekday = new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:zone}).format(new Date(now));
+const selected = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(weekday);
+---
+<section class="sj-brief" aria-label="West Covina Daily Brief" data-brief>
+  <header class="brief-heading">
+    <div>
+      <p class="brief-kicker">WEST COVINA TODAY</p>
+      <h2>{compact ? "Your Daily Brief" : "StayJustIn Daily Brief"}</h2>
+      <p class="brief-date" data-brief-date>{fullDate.format(new Date(now))}</p>
+    </div>
+    {compact ? <a class="brief-button" href="/daily-brief/">Full daily brief</a> : <a class="brief-button" href="/newsletter/">Get our newsletter</a>}
+  </header>
+  <div class="brief-grid">
+    <article class="brief-tile" data-brief-source data-status={brief.weather.status} data-checked={brief.weather.checkedAt}>
+      <h3><span aria-hidden="true">☀</span> Weather forecast</h3>
+      <div class="forecast" data-brief-items>
+        {forecast.map(p=><div class="period" data-expires={p.end}><span>{periodDate.format(new Date(p.start))} · {periodTime.format(new Date(p.start))}–{periodTime.format(new Date(p.end))}</span><strong>{p.temperature}°F</strong><span>{p.summary}</span></div>)}
+      </div>
+      <p data-brief-empty hidden={forecast.length>0}>Current forecast unavailable here. Check the official forecast.</p>
+      <small>Last checked {checkedDate.format(new Date(brief.weather.checkedAt))}</small>
+      <a href={brief.weather.url}>National Weather Service forecast</a>
+    </article>
+    <article class="brief-tile" data-brief-source data-status={brief.weatherAlerts.status} data-checked={brief.weatherAlerts.checkedAt}>
+      <h3><span aria-hidden="true">⚠</span> Weather advisories</h3>
+      <ul data-brief-items>{weatherAlerts.map(a=><li data-expires={a.expires}>{a.title}</li>)}</ul>
+      <p data-brief-empty data-fresh-text="No active alerts returned for the selected West Covina point." hidden={weatherAlerts.length>0}>{isFresh(brief.weatherAlerts)?"No active alerts returned for the selected West Covina point.":"Alert check unavailable or stale."}</p>
+      <small>Last checked {checkedDate.format(new Date(brief.weatherAlerts.checkedAt))}</small>
+      <a href={brief.weatherAlerts.url}>Check official weather alerts</a>
+    </article>
+    <article class="brief-tile" data-brief-source data-status={brief.cityAlerts.status} data-checked={brief.cityAlerts.checkedAt}>
+      <h3><span aria-hidden="true">▤</span> City notices</h3>
+      <ul data-brief-items>{cityAlerts.map(a=><li><a href={a.url}>{a.title}</a></li>)}</ul>
+      <p data-brief-empty data-fresh-text="No items in the City's Alert Center feed at the last check." hidden={cityAlerts.length>0}>{isFresh(brief.cityAlerts)?"No items in the City's Alert Center feed at the last check.":"City notice check unavailable or stale."}</p>
+      <small>Last checked {checkedDate.format(new Date(brief.cityAlerts.checkedAt))}</small>
+      <a href={brief.cityAlerts.url}>Official City Alert Center</a>
+    </article>
+    <article class="brief-tile reading">
+      <h3><span aria-hidden="true">◈</span> Today's editorial focus</h3>
+      {reading.map((item,i)=><div data-brief-feature={i} hidden={i!==selected}><strong>{item.title}</strong><p>{item.text}</p><a href={item.href}>Explore coverage</a></div>)}
+      <small>Rotating reading recommendation, not a newly reported story.</small>
+    </article>
+  </div>
+  <div class="brief-links">
+    <a href="/events/">Community events</a>
+    <a href="https://www.westcovina.gov/517/Street-Sweeping">Street sweeping</a>
+    <a href="https://athensservices.com/residential-services/west-covina/">Trash schedule</a>
+    <a href="/traffic-road-closures/">Road closures</a>
+    <a href="https://www.airnow.gov/">Air quality</a>
+  </div>
+  <p class="brief-note">Automatic official-source checks, not real-time emergency or traffic monitoring. Confirm time-sensitive details with the issuing agency.</p>
+</section>
+<script>
+  const zone="America/Los_Angeles";
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const dateFormat=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:zone});
+  const weekdayFormat=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:zone});
+  function refreshBrief(){
+    const now=Date.now(), today=new Date(now);
+    for(const root of document.querySelectorAll<HTMLElement>("[data-brief]")){
+      const date=root.querySelector("[data-brief-date]");
+      if(date) date.textContent=dateFormat.format(today);
+      const day=days.indexOf(weekdayFormat.format(today));
+      for(const feature of root.querySelectorAll<HTMLElement>("[data-brief-feature]")) feature.hidden=Number(feature.dataset.briefFeature)!==day;
+      for(const panel of root.querySelectorAll<HTMLElement>("[data-brief-source]")){
+        const age=now-Date.parse(panel.dataset.checked||"");
+        const fresh=panel.dataset.status==="ok"&&age>=-300000&&age<86400000;
+        let count=0;
+        const items=panel.querySelector<HTMLElement>("[data-brief-items]");
+        if(items){
+          items.hidden=!fresh;
+          for(const el of items.children){
+            if(!(el instanceof HTMLElement)) continue;
+            el.hidden=!fresh||Boolean(el.dataset.expires&&!(Date.parse(el.dataset.expires)>now));
+            if(!el.hidden) count++;
+          }
+        }
+        const empty=panel.querySelector<HTMLElement>("[data-brief-empty]");
+        if(empty){
+          empty.hidden=count>0;
+          empty.textContent=fresh?(empty.dataset.freshText||"Current forecast unavailable here. Check the official forecast."):"Source check unavailable or stale. Use the official link.";
+        }
+      }
+    }
+  }
+  refreshBrief(); setInterval(refreshBrief,60000);
+</script>
+<style>
+.sj-brief{background:#131c2b;color:#f3f5fa;border:1px solid #364258;border-radius:16px;padding:clamp(16px,3vw,30px);margin:1rem 0 1.4rem;overflow-wrap:anywhere}
+.sj-brief [hidden]{display:none!important}
+.brief-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.brief-kicker{letter-spacing:.12em;font-size:.73rem;color:#f5c571;font-weight:800;margin:0 0 .3rem}
+.brief-heading h2{font:700 clamp(1.65rem,3.4vw,2.6rem)/1.1 Georgia,serif;color:#f3f5fa;margin:.15rem 0}
+.brief-date{color:#b9c2d1;font-size:.92rem;margin:.3rem 0 0}
+.brief-button{display:inline-block;background:#f5c571;color:#121c2e!important;border-radius:8px;padding:.65rem 1rem;font-weight:800;text-decoration:none!important}
+.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.brief-tile{border:1px solid #364258;border-radius:10px;padding:1rem;background:#192438;min-width:0}
+.brief-tile h3{font-size:1rem;color:#f5c571;margin:0 0 .65rem}
+.brief-tile p,.brief-tile li{margin:.4rem 0;font-size:.94rem;line-height:1.45}
+.brief-tile ul{padding-left:1.2rem;margin:.25rem 0}
+.brief-tile small{display:block;color:#b9c2d1;margin-top:.6rem;font-size:.75rem}
+.sj-brief a:not(.brief-button){color:#9ec6ff;text-decoration:underline;text-underline-offset:3px;font-weight:650;font-size:.88rem}
+.forecast{display:flex;flex-wrap:wrap;gap:.6rem}
+.period{flex:1 1 100px;display:grid;gap:.15rem;border-left:2px solid #f5c571;padding-left:.65rem}
+.period strong{font-size:1.7rem;line-height:1.1}.period span{font-size:.82rem}
+.brief-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid #364258}
+.brief-note{font-size:.77rem;color:#b9c2d1;margin:.7rem 0 0}
+@media(max-width:680px){.brief-grid{grid-template-columns:1fr}.brief-tile{padding:.85rem}}
+</style>

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-27T17:53:31.838438+00:00",
+  "weather": {
+    "status": "ok",
+    "checkedAt": "2026-12-27T17:53:31.838438+00:00",
+    "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
+    "items": [
+      {
+        "name": "Today",
+        "temperature": 74,
+        "summary": "Sunny",
+        "start": "2026-12-27T09:00:00-08:00",
+        "end": "2026-12-27T18:00:00-08:00"
+      },
+      {
+        "name": "Tonight",
+        "temperature": 47,
+        "summary": "Mostly Clear",
+        "start": "2026-12-27T18:00:00-08:00",
+        "end": "2026-12-28T06:00:00-08:00"
+      },
+      {
+        "name": "Monday",
+        "temperature": 71,
+        "summary": "Mostly Sunny then Light Rain Likely",
+        "start": "2026-12-28T06:00:00-08:00",
+        "end": "2026-12-28T18:00:00-08:00"
+      },
+      {
+        "name": "Monday Night",
+        "temperature": 49,
+        "summary": "Light Rain",
+        "start": "2026-12-28T18:00:00-08:00",
+        "end": "2026-12-29T06:00:00-08:00"
+      }
+    ]
+  },
+  "weatherAlerts": {
+    "status": "ok",
+    "checkedAt": "2026-12-27T17:53:31.838438+00:00",
+    "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
+    "items": []
+  },
+  "cityAlerts": {
+    "status": "ok",
+    "checkedAt": "2026-12-27T17:53:31.838438+00:00",
+    "url": "https://www.westcovina.gov/AlertCenter.aspx",
+    "items": []
+  }
+}

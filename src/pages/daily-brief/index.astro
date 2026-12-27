@@ -1,0 +1,22 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import DailyBrief from "../../components/DailyBrief.astro";
+import CommunityCalendar from "../../components/CommunityCalendar.astro";
+import TrashHolidayNotice from "../../components/TrashHolidayNotice.astro";
+---
+<MainLayout title="West Covina Daily Brief | StayJustIn" description="West Covina's daily resident information: official weather forecasts, City notices, community events and holiday trash collection reminders.">
+  <section class="container daily-page">
+    <h1>West Covina Daily Brief</h1>
+    <p>Practical local information in one place, refreshed from official sources.</p>
+    <DailyBrief />
+    <section id="trash"><h2>Holiday trash collection</h2><TrashHolidayNotice /><p><a href="https://athensservices.com/residential-services/west-covina/">Check your official Athens collection schedule.</a></p></section>
+    <section id="events"><h2>Upcoming community events</h2><CommunityCalendar /><p><a href="/events/">More community events</a></p></section>
+    <section class="daily-contact"><h2>Keep up with West Covina</h2><p><a href="/newsletter/">Subscribe to StayJustIn Weekly</a> or <a href="/contact/">send a news tip</a>.</p></section>
+  </section>
+</MainLayout>
+<style>
+.daily-page{max-width:1050px;margin:2rem auto;padding:0 1rem}
+.daily-page>h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:.5rem}
+.daily-page>section{margin:1.5rem 0;padding-top:1rem;border-top:1px solid #9ba6b4}
+.daily-contact{padding-bottom:2rem}
+</style>
