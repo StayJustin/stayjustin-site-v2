@@ -1,27 +1,20 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T04:13:37.865393+00:00",
+  "checkedAt": "2026-12-29T15:00:14.210427+00:00",
   "weather": {
     "status": "ok",
-    "checkedAt": "2026-12-29T04:13:37.865393+00:00",
+    "checkedAt": "2026-12-29T15:00:14.210427+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
-        "name": "Tonight",
-        "temperature": 49,
-        "summary": "Light Rain",
-        "start": "2026-12-28T20:00:00-08:00",
-        "end": "2026-12-29T06:00:00-08:00"
-      },
-      {
-        "name": "Tuesday",
+        "name": "Today",
         "temperature": 62,
         "summary": "Chance Light Rain",
-        "start": "2026-12-29T06:00:00-08:00",
+        "start": "2026-12-29T07:00:00-08:00",
         "end": "2026-12-29T18:00:00-08:00"
       },
       {
-        "name": "Tuesday Night",
+        "name": "Tonight",
         "temperature": 49,
         "summary": "Light Rain",
         "start": "2026-12-29T18:00:00-08:00",
@@ -30,15 +23,22 @@
       {
         "name": "Wednesday",
         "temperature": 61,
-        "summary": "Light Rain",
+        "summary": "Rain",
         "start": "2026-12-30T06:00:00-08:00",
         "end": "2026-12-30T18:00:00-08:00"
+      },
+      {
+        "name": "Wednesday Night",
+        "temperature": 51,
+        "summary": "Rain",
+        "start": "2026-12-30T18:00:00-08:00",
+        "end": "2026-12-31T06:00:00-08:00"
       }
     ]
   },
   "weatherAlerts": {
     "status": "ok",
-    "checkedAt": "2026-12-29T04:13:37.865393+00:00",
+    "checkedAt": "2026-12-29T15:00:14.210427+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
@@ -49,7 +49,7 @@
   },
   "cityAlerts": {
     "status": "ok",
-    "checkedAt": "2026-12-29T04:13:37.865393+00:00",
+    "checkedAt": "2026-12-29T15:00:14.210427+00:00",
     "url": "https://www.westcovina.gov/AlertCenter.aspx",
     "items": []
   }
