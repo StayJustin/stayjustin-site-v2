@@ -3,6 +3,7 @@ interface Props {
   category?: string;
   published?: string;
   updated?: string;
+  verified?: string;
   author?: string;
 }
 
@@ -10,6 +11,7 @@ const {
   category = "StayJustIn Report",
   published,
   updated,
+  verified,
   author = "StayJustIn"
 } = Astro.props;
 ---
@@ -17,7 +19,8 @@ const {
 <div class="article-metadata" aria-label="Article information">
   <span>{category}</span>
   {published && <span>Published: {published}</span>}
-  {updated && <span class="updated-highlight"><strong>UPDATED: {updated}</strong></span>}
+  {updated && <span class="updated-highlight"><strong>Last updated: {updated}</strong></span>}
+  {verified && <span class="verified-highlight"><strong>Last verified: {verified}</strong></span>}
   {author && <span>By {author}</span>}
 </div>
 
@@ -41,6 +44,13 @@ const {
     font-size: 1rem;
     font-weight: 900;
     letter-spacing: 0.02em;
+  }
+  .article-metadata .verified-highlight {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #64748b;
+    border-radius: 0.45rem;
+    color: #334155;
+    font-size: 0.95rem;
   }
   .article-metadata span {
     display: inline-flex;
