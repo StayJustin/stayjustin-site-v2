@@ -41,3 +41,12 @@ npm run build
 ```
 
 No automatic Facebook, Nextdoor, Substack or email posting is configured. Social copy is for editorial approval.
+
+## Branded sharing previews
+
+Every production Astro build generates a unique 1200×630 JPEG social card for published editorial articles and `/daily-brief/`, using the visible headline, the site's white-and-gold StayJustIn wordmark, navy background, and a photograph. The generated HTML includes Open Graph and Twitter large-card metadata with the same canonical, absolute image URL, image dimensions, and descriptive alt text. Content-hashed image filenames change when the rendered card changes, without touching the article's reporting dates. Crawlers may still cache older metadata until they revisit a shared URL.
+
+- An article can select its own cleared photograph by passing `socialImage` to `MainLayout` with a site-local raster image under `/images/` or `/home/`; otherwise the first usable local article image is selected. Store cleared original photography in the repo rather than fetching remote URLs at every build.
+- Where an article lacks an appropriate photograph, the card uses a clearly labeled West Covina file/context photo appropriate to its section. The Moreno Valley fire story is deliberately headline-only because the repository has no verified photo of that incident. Add a cleared incident photo when available; the generator prefers an explicit local `socialImage`.
+- No private, noindex, redirect or non-editorial page is treated as a news article. New stories in existing editorial sections are covered automatically; a new section can use semantic article markup containing an H1.
+- `npm run test:seo` checks the sharing-card generator and `npm run build` generates the live files. To inspect cards locally, use `npm run preview` after building and open the JPEG URL from the page's `og:image` metadata (substitute the local host for the canonical domain).
