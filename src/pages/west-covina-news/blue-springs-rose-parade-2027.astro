@@ -23,12 +23,30 @@ const player="data:image/webp;base64,UklGRh5UAQBXRUJQVlA4WAoAAAAgAAAAzwIAgwMASUN
   <p>What made him proud, he said, was seeing the students help each other and stay patient while the adults worked through the changes.</p>
   <figure class="solo">
     <img src={player} width="720" height="900" loading="lazy" alt="My cousin playing clarinet in a blue rain poncho, with two other clarinetists behind him." />
-    <figcaption>That’s Quest in blue. I’ve shown the surroundings in black and white so you can pick him out of the clarinet section. Photo courtesy of Andrew Marquez.</figcaption>
+    <figcaption>Quest Cosmo, a clarinetist with the Blue Springs High School Golden Regiment, performs in the rain at Bandfest in Pasadena.<br />Photo courtesy of Andrew Marquez.</figcaption>
+  </figure>
+  <figure class="recording">
+    <video controls playsinline preload="metadata" width="576" height="432" aria-label="the Golden Regiment clarinet section marching at Bandfest" src="/media/blue-springs/clarinets.mp4#t=0.1">
+      <a href="/media/blue-springs/clarinets.mp4">Watch the Golden Regiment clarinet section marching at Bandfest</a>
+    </video>
+    <figcaption>Video courtesy of Yvonne Marquez.</figcaption>
   </figure>
   <p>They’ve already given us one performance here. On Tuesday, the Golden Regiment took part in <a href="https://tournamentofroses.com/event/bandfest/">Bandfest at Pasadena City College</a>. You can see the puddles on the track and the blue ponchos all the way down the line.</p>
+  <figure class="recording">
+    <video controls playsinline preload="metadata" width="576" height="1024" aria-label="the Blue Springs Golden Regiment performing at Pasadena City College" src="/media/blue-springs/performance.mp4#t=0.1">
+      <a href="/media/blue-springs/performance.mp4">Watch the Blue Springs Golden Regiment performing at Pasadena City College</a>
+    </video>
+    <figcaption>Video courtesy of Yvonne Marquez.</figcaption>
+  </figure>
   <p>Organizers are hoping for Saturday, January 2. They plan to give an update Thursday, December 31, at noon Pacific. As of Wednesday night, Saturday is still tentative.</p>
   <p>If you’re watching with us and the <a href="https://tournamentofroses.com/about/2027-parade-lineup/">original lineup</a> holds, look for a train covered in flowers. The Kindness Express is No. 78. Blue Springs is right behind it at No. 79.</p>
   <p>I’ll be looking for the clarinet player with three white stripes on his sleeve. I hope you’ll give the whole band a cheer.</p>
+  <section class="personal">
+    <h2>A personal note from Justin</h2>
+    <p>Of all the musicians who traveled from Missouri to Pasadena, there was one I was especially excited to see — my little cousin, Quest Cosmo.</p>
+    <p>A special thank you to my aunt, Yvonne Marquez, and my uncle, Andrew Marquez, for capturing and sharing these moments.</p>
+    <p>Quest, we're proud of you. And to every student, parent, instructor and volunteer who helped make this journey possible, Southern California is cheering you on.</p>
+  </section>
 </article>
 <style>
 .bandstory{max-width:760px;margin:auto;padding:32px 20px 60px;color:#13243b;font:1.2rem/1.65 Georgia,serif}
@@ -38,5 +56,10 @@ const player="data:image/webp;base64,UklGRh5UAQBXRUJQVlA4WAoAAAAgAAAAzwIAgwMASUN
 .bandstory .label{font-weight:750;text-transform:uppercase;letter-spacing:.09em}
 .bandstory blockquote{border-left:5px solid #d5a537;margin:24px 0;padding:12px 20px;font-size:1.4rem;background:#f8f5ed}
 .bandstory a{color:#155278;text-decoration:underline}
+.bandstory video{display:block;width:100%;height:auto;border-radius:6px;background:#101c30}
+.bandstory .recording{max-width:576px}
+.bandstory .recording:has(video[height="1024"]){max-width:min(405px,42vh)}
+.bandstory .personal{border-top:3px solid #d5a537;margin-top:2rem;padding-top:1rem}
+.bandstory .personal h2{font-size:1.55rem;line-height:1.25;margin:0}
 </style>
 </MainLayout>
