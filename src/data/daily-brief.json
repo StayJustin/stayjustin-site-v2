@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2027-01-01T02:44:18.911497+00:00",
+  "checkedAt": "2027-01-01T13:15:57.703Z",
   "weather": {
     "status": "ok",
-    "checkedAt": "2027-01-01T02:44:18.911497+00:00",
+    "checkedAt": "2027-01-01T13:15:57.703Z",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
-        "name": "Tonight",
+        "name": "Overnight",
         "temperature": 51,
         "summary": "Rain",
-        "start": "2026-12-31T18:00:00-08:00",
+        "start": "2027-01-01T05:00:00-08:00",
         "end": "2027-01-01T06:00:00-08:00"
       },
       {
@@ -38,9 +38,25 @@
   },
   "weatherAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-01T02:44:18.911497+00:00",
+    "checkedAt": "2027-01-01T13:15:57.703Z",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
+      {
+        "title": "Special Weather Statement",
+        "expires": "2027-01-01T06:30:00-08:00"
+      },
+      {
+        "title": "Tornado Watch",
+        "expires": "2027-01-01T12:00:00-08:00"
+      },
+      {
+        "title": "Flood Advisory",
+        "expires": "2027-01-01T08:45:00-08:00"
+      },
+      {
+        "title": "Wind Advisory",
+        "expires": "2027-01-01T07:30:00-08:00"
+      },
       {
         "title": "Flood Watch",
         "expires": "2027-01-02T04:00:00-08:00"
