@@ -35,7 +35,7 @@ const featured = featuredStories.filter(story => story.title && story.summary &&
     </article>
     <article class="brief-tile" data-brief-source data-status={brief.weatherAlerts.status} data-checked={brief.weatherAlerts.checkedAt}>
       <h3><span aria-hidden="true">⚠</span> Weather advisories</h3>
-      <ul data-brief-items>{weatherAlerts.map(a=><li data-expires={a.expires}>{a.title}</li>)}</ul>
+      <ul data-brief-items>{weatherAlerts.map(a=><li data-expires={a.expires}><strong>{a.title}</strong> <span class="alert-expiry">· NWS message expires {checkedDate.format(new Date(a.expires))}</span></li>)}</ul>
       <p data-brief-empty data-fresh-text="No active alerts returned for the selected West Covina point." hidden={weatherAlerts.length>0}>{isFresh(brief.weatherAlerts)?"No active alerts returned for the selected West Covina point.":"Alert check unavailable or stale."}</p>
       <small>Last checked {checkedDate.format(new Date(brief.weatherAlerts.checkedAt))}</small>
       <a href={brief.weatherAlerts.url}>Check official weather alerts</a>
