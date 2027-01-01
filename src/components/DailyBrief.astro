@@ -1,6 +1,7 @@
 ---
 import brief from "../data/daily-brief.json";
 import featuredStories from "../data/daily-brief-stories.json";
+import { SNAPSHOT_MAX_AGE_MS } from "../scripts/live-weather-alerts.mjs";
 const { compact = false } = Astro.props;
 const now = Date.now();
 const zone = "America/Los_Angeles";
@@ -10,7 +11,8 @@ const periodDate = new Intl.DateTimeFormat("en-US",{weekday:"short", month:"shor
 const periodTime = new Intl.DateTimeFormat("en-US",{hour:"numeric", timeZone:zone});
 const isFresh = (source:{status:string;checkedAt:string}) => source.status==="ok" && now-Date.parse(source.checkedAt)>=-300000 && now-Date.parse(source.checkedAt)<86400000;
 const forecast = isFresh(brief.weather) ? brief.weather.items.filter(p=>Date.parse(p.end)>now).slice(0,compact?2:4) : [];
-const weatherAlerts = isFresh(brief.weatherAlerts) ? brief.weatherAlerts.items.filter(p=>Date.parse(p.expires)>now) : [];
+const alertSnapshotFresh = isFresh(brief.weatherAlerts) && now-Date.parse(brief.weatherAlerts.checkedAt)<SNAPSHOT_MAX_AGE_MS;
+const weatherAlerts = alertSnapshotFresh ? brief.weatherAlerts.items.filter(p=>Date.parse(p.expires)>now) : [];
 const cityAlerts = isFresh(brief.cityAlerts) ? brief.cityAlerts.items : [];
 const featured = featuredStories.filter(story => story.title && story.summary && story.href && story.updated).slice(0, 1);
 ---
@@ -33,11 +35,12 @@ const featured = featuredStories.filter(story => story.title && story.summary &&
       <small>Last checked {checkedDate.format(new Date(brief.weather.checkedAt))}</small>
       <a href={brief.weather.url}>National Weather Service forecast</a>
     </article>
-    <article class="brief-tile" data-brief-source data-status={brief.weatherAlerts.status} data-checked={brief.weatherAlerts.checkedAt}>
+    <article class="brief-tile" data-brief-source data-live-alerts data-mode="snapshot" data-status={brief.weatherAlerts.status} data-checked={brief.weatherAlerts.checkedAt}>
       <h3><span aria-hidden="true">⚠</span> Weather advisories</h3>
       <ul data-brief-items>{weatherAlerts.map(a=><li data-expires={a.expires}><strong>{a.title}</strong> <span class="alert-expiry">· NWS message expires {checkedDate.format(new Date(a.expires))}</span></li>)}</ul>
-      <p data-brief-empty data-fresh-text="No active alerts returned for the selected West Covina point." hidden={weatherAlerts.length>0}>{isFresh(brief.weatherAlerts)?"No active alerts returned for the selected West Covina point.":"Alert check unavailable or stale."}</p>
-      <small>Last checked {checkedDate.format(new Date(brief.weatherAlerts.checkedAt))}</small>
+      <p data-brief-empty hidden={weatherAlerts.length>0}>Current alerts not confirmed here. Check the official NWS link.</p>
+      <small data-alert-checked>Scheduled snapshot checked {checkedDate.format(new Date(brief.weatherAlerts.checkedAt))}</small>
+      <small data-alert-status>Scheduled snapshot, not a live warning service. Check NWS for the latest alerts.</small>
       <a href={brief.weatherAlerts.url}>Check official weather alerts</a>
     </article>
     <article class="brief-tile" data-brief-source data-status={brief.cityAlerts.status} data-checked={brief.cityAlerts.checkedAt}>
@@ -64,10 +67,53 @@ const featured = featuredStories.filter(story => story.title && story.summary &&
     <a href="/traffic-road-closures/">Road closures</a>
     <a href="https://www.airnow.gov/">Air quality</a>
   </div>
-  <p class="brief-note">Automatic official-source checks, not real-time emergency or traffic monitoring. Confirm time-sensitive details with the issuing agency.</p>
+  <p class="brief-note">Weather alerts are checked directly from NWS while this page is open when available. Other data use scheduled source checks. This is not an emergency notification service; confirm time-sensitive details with the issuing agency.</p>
 </section>
 <script>
+  import { fetchActiveAlerts, LIVE_REFRESH_MS, LIVE_MAX_AGE_MS, SNAPSHOT_MAX_AGE_MS } from "../scripts/live-weather-alerts.mjs";
   const zone="America/Los_Angeles";
+  const alertDateFormat=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:zone,timeZoneName:"short"});
+  let alertRequestInFlight=false;
+  let lastAlertAttempt=0;
+  function alertStatus(panel:HTMLElement, message:string) {
+    const status=panel.querySelector<HTMLElement>("[data-alert-status]");
+    if(status) status.textContent=message;
+  }
+  async function checkLiveAlerts(){
+    if(document.hidden||alertRequestInFlight||Date.now()-lastAlertAttempt<30_000) return;
+    const panels=Array.from(document.querySelectorAll<HTMLElement>("[data-live-alerts]"));
+    if(!panels.length) return;
+    lastAlertAttempt=Date.now(); alertRequestInFlight=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12_000);
+    try{
+      const {alerts,checkedAt}=await fetchActiveAlerts(fetch,Date.now,controller.signal);
+      for(const panel of panels){
+        const list=panel.querySelector<HTMLElement>("[data-brief-items]");
+        if(!list) continue;
+        list.replaceChildren();
+        for(const a of alerts){
+          const li=document.createElement("li"), title=document.createElement("strong"), expiry=document.createElement("span");
+          li.dataset.expires=a.expires; title.textContent=a.title;
+          expiry.className="alert-expiry";
+          expiry.textContent=" · NWS message expires "+alertDateFormat.format(new Date(a.expires));
+          li.append(title,expiry); list.append(li);
+        }
+        panel.dataset.status="ok"; panel.dataset.checked=new Date(checkedAt).toISOString();
+        panel.dataset.mode="live"; panel.dataset.failed="false";
+        const checked=panel.querySelector<HTMLElement>("[data-alert-checked]");
+        if(checked) checked.textContent="Direct NWS check "+alertDateFormat.format(new Date(checkedAt));
+        alertStatus(panel,"Checks again every 5 minutes while this page is visible. See NWS for urgent updates.");
+      }
+    }catch{
+      for(const panel of panels){
+        panel.dataset.failed="true";
+        alertStatus(panel,"Direct NWS check unavailable. Any displayed warnings are from the last successful check; use the official link.");
+      }
+    }finally{
+      clearTimeout(timeout); alertRequestInFlight=false; refreshBrief();
+    }
+  }
   const dateFormat=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:zone});
   function refreshBrief(){
     const now=Date.now(), today=new Date(now);
@@ -76,7 +122,12 @@ const featured = featuredStories.filter(story => story.title && story.summary &&
       if(date) date.textContent=dateFormat.format(today);
       for(const panel of root.querySelectorAll<HTMLElement>("[data-brief-source]")){
         const age=now-Date.parse(panel.dataset.checked||"");
-        const fresh=panel.dataset.status==="ok"&&age>=-300000&&age<86400000;
+        const isWeatherAlert=panel.hasAttribute("data-live-alerts");
+        const maxAge=isWeatherAlert?(panel.dataset.mode==="live"?LIVE_MAX_AGE_MS:SNAPSHOT_MAX_AGE_MS):86400000;
+        const fresh=panel.dataset.status==="ok"&&age>=-300000&&age<maxAge;
+        if(isWeatherAlert && !fresh && panel.dataset.failed!=="true") {
+          alertStatus(panel,"Last alert check is stale. Use the official NWS link for current warnings.");
+        }
         let count=0;
         const items=panel.querySelector<HTMLElement>("[data-brief-items]");
         if(items){
@@ -90,12 +141,22 @@ const featured = featuredStories.filter(story => story.title && story.summary &&
         const empty=panel.querySelector<HTMLElement>("[data-brief-empty]");
         if(empty){
           empty.hidden=count>0;
-          empty.textContent=fresh?(empty.dataset.freshText||"Current forecast unavailable here. Check the official forecast."):"Source check unavailable or stale. Use the official link.";
+          if(isWeatherAlert){
+            // Only a recent, successful direct request can report an empty feed.
+            // Expiring a displayed item is not a new official source check.
+            empty.textContent=fresh&&panel.dataset.mode==="live"&&panel.dataset.failed!=="true"&&items?.children.length===0
+              ?"No active alerts returned in the latest direct NWS check."
+              :"Current alerts not confirmed here. Check the official NWS link.";
+          }else{
+            empty.textContent=fresh?(empty.dataset.freshText||"Current forecast unavailable here. Check the official forecast."):"Source check unavailable or stale. Use the official link.";
+          }
         }
       }
     }
   }
-  refreshBrief(); setInterval(refreshBrief,60000);
+  refreshBrief(); void checkLiveAlerts();
+  setInterval(refreshBrief,60000); setInterval(checkLiveAlerts,LIVE_REFRESH_MS);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshBrief();void checkLiveAlerts();}});
 </script>
 <style>
 .sj-brief{background:#131c2b;color:#f3f5fa;border:1px solid #364258;border-radius:16px;padding:clamp(16px,3vw,30px);margin:1rem 0 1.4rem;overflow-wrap:anywhere}

@@ -2,14 +2,16 @@ name: Refresh StayJustIn Daily Brief
 on:
   workflow_dispatch:
   schedule:
-    # Three daily checks, spaced apart from the community calendar workflow.
-    - cron: '17 6,14,22 * * *'
+    # Six daily checks, spaced apart from the community calendar workflow.
+    - cron: '17 2,6,10,14,18,22 * * *'
   push:
     branches: [main]
     paths:
       - '.github/workflows/daily-brief.yml'
       - 'scripts/refresh-daily-brief.py'
       - 'scripts/test-daily-brief.py'
+      - 'src/scripts/live-weather-alerts.mjs'
+      - 'scripts/test-live-weather-alerts.test.mjs'
 permissions:
   contents: write
 concurrency:
@@ -31,6 +33,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: python scripts/test-daily-brief.py
+      - run: node --test scripts/test-live-weather-alerts.test.mjs
       - run: python scripts/refresh-daily-brief.py
       - run: npm ci
       - run: npm run check:links
@@ -44,7 +47,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Refresh West Covina Daily Brief"
             for attempt in 1 2 3; do
-              git pull --rebase origin main
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
               if git push origin HEAD:main; then exit 0; fi
               sleep 5
             done

@@ -42,7 +42,12 @@ jobs:
           git add src/data/community-daily.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh official routine community calendar"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+            done
+            exit 1
           fi
       - name: Flag source failure after safe snapshot is published
         run: python -c "import json; assert json.load(open('src/data/community-daily.json'))['status'] == 'ok', 'Official calendar unavailable; listings withheld'"

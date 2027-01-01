@@ -1,4 +1,6 @@
 import json, unittest
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from importlib.util import spec_from_file_location, module_from_spec
 from pathlib import Path
@@ -29,4 +31,19 @@ class Tests(unittest.TestCase):
     def test_stale_forecast(self):
         a = r.refresh(datetime(2027,1,1,tzinfo=timezone.utc),self.fetch)
         self.assertEqual(a["weather"]["status"],"error")
+    def test_http_502_retry(self):
+        response=MagicMock()
+        response.__enter__.return_value=response
+        response.geturl.return_value=r.WEATHER_ALERTS
+        response.read.return_value=b"ok"
+        error=HTTPError(r.WEATHER_ALERTS,502,"Bad Gateway",None,None)
+        with patch.object(r.urllib.request,"urlopen",side_effect=[error,response]) as get, patch.object(r.time,"sleep"):
+            self.assertEqual(r.fetch(r.WEATHER_ALERTS),b"ok")
+            self.assertEqual(get.call_count,2)
+    def test_permanent_http_failure_not_retried(self):
+        error=HTTPError(r.WEATHER_ALERTS,404,"Not Found",None,None)
+        with patch.object(r.urllib.request,"urlopen",side_effect=error) as get, patch.object(r.time,"sleep"):
+            with self.assertRaises(HTTPError):
+                r.fetch(r.WEATHER_ALERTS)
+            self.assertEqual(get.call_count,1)
 if __name__ == "__main__": unittest.main()

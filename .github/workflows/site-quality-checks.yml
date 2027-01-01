@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/test-daily-brief.py
+      - run: python scripts/test-community.py
+      - run: node --test scripts/test-live-weather-alerts.test.mjs
       - run: npm ci
       - run: npm run check:links
       - run: npm run test:seo

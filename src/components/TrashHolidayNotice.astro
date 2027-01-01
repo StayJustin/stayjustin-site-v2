@@ -12,7 +12,7 @@ const date = new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"
     {notices.map(notice => (
       <div data-trash-expires={notice.expires}>
         <strong>Trash pickup · {notice.name} ({date.format(new Date(notice.date + "T12:00:00Z"))})</strong>
-        <p>{notice.weekdayDelay ? "Athens lists this as a holiday with a one-day collection delay. Check your regular collection day and holiday schedule." : "Athens says holidays falling on a weekend do not delay collection."} <a href={trash.url}>Official West Covina schedule</a>.</p>
+        <p>{notice.weekdayDelay ? "Athens lists this as a weekday holiday. Its published policy delays collection by one day for the rest of the week. Check your regular pickup day." : "Athens lists this holiday as one that does not delay collection."} <a href={trash.url}>Official Athens holiday policy</a>.</p>
       </div>
     ))}
     <small>Provider policy verified {date.format(new Date(trash.checkedAt))}. Not an address-specific pickup confirmation.</small>
