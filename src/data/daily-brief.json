@@ -1,18 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2027-01-01T13:15:57.703Z",
+  "checkedAt": "2027-01-01T14:57:52.303590+00:00",
   "weather": {
     "status": "ok",
-    "checkedAt": "2027-01-01T13:15:57.703Z",
+    "checkedAt": "2027-01-01T14:57:52.303590+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
-      {
-        "name": "Overnight",
-        "temperature": 51,
-        "summary": "Rain",
-        "start": "2027-01-01T05:00:00-08:00",
-        "end": "2027-01-01T06:00:00-08:00"
-      },
       {
         "name": "New Year's Day",
         "temperature": 63,
@@ -21,7 +14,7 @@
         "end": "2027-01-01T18:00:00-08:00"
       },
       {
-        "name": "Friday Night",
+        "name": "Tonight",
         "temperature": 44,
         "summary": "Rain",
         "start": "2027-01-01T18:00:00-08:00",
@@ -33,17 +26,32 @@
         "summary": "Sunny",
         "start": "2027-01-02T06:00:00-08:00",
         "end": "2027-01-02T18:00:00-08:00"
+      },
+      {
+        "name": "Saturday Night",
+        "temperature": 40,
+        "summary": "Mostly Clear",
+        "start": "2027-01-02T18:00:00-08:00",
+        "end": "2027-01-03T06:00:00-08:00"
       }
     ]
   },
   "weatherAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-01T13:15:57.703Z",
+    "checkedAt": "2027-01-01T14:57:52.303590+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
-        "title": "Special Weather Statement",
-        "expires": "2027-01-01T06:30:00-08:00"
+        "title": "Severe Thunderstorm Warning",
+        "expires": "2027-01-01T08:00:00-08:00"
+      },
+      {
+        "title": "Flash Flood Warning",
+        "expires": "2027-01-01T10:00:00-08:00"
+      },
+      {
+        "title": "Wind Advisory",
+        "expires": "2027-01-01T14:00:00-08:00"
       },
       {
         "title": "Tornado Watch",
@@ -54,10 +62,6 @@
         "expires": "2027-01-01T08:45:00-08:00"
       },
       {
-        "title": "Wind Advisory",
-        "expires": "2027-01-01T07:30:00-08:00"
-      },
-      {
         "title": "Flood Watch",
         "expires": "2027-01-02T04:00:00-08:00"
       }
@@ -65,7 +69,7 @@
   },
   "cityAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-01T02:44:18.911497+00:00",
+    "checkedAt": "2027-01-01T14:57:52.303590+00:00",
     "url": "https://www.westcovina.gov/AlertCenter.aspx",
     "items": []
   }
