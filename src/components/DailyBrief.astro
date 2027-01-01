@@ -1,5 +1,6 @@
 ---
 import brief from "../data/daily-brief.json";
+import featuredStories from "../data/daily-brief-stories.json";
 const { compact = false } = Astro.props;
 const now = Date.now();
 const zone = "America/Los_Angeles";
@@ -11,17 +12,7 @@ const isFresh = (source:{status:string;checkedAt:string}) => source.status==="ok
 const forecast = isFresh(brief.weather) ? brief.weather.items.filter(p=>Date.parse(p.end)>now).slice(0,compact?2:4) : [];
 const weatherAlerts = isFresh(brief.weatherAlerts) ? brief.weatherAlerts.items.filter(p=>Date.parse(p.expires)>now) : [];
 const cityAlerts = isFresh(brief.cityAlerts) ? brief.cityAlerts.items : [];
-const reading = [
-  {title:"The week in West Covina",text:"Catch up on City Hall developments and upcoming decisions.",href:"/city-hall/"},
-  {title:"Plan your week",text:"Find upcoming community events and public meetings.",href:"/events/"},
-  {title:"Follow the money",text:"Explore our reporting on local budgets and spending.",href:"/city-hall/december-15-2026-spending-breakdown/"},
-  {title:"Development watch",text:"Review housing and development coverage in West Covina.",href:"/development/"},
-  {title:"Accountability watch",text:"Follow ongoing questions and public-records coverage.",href:"/accountability/"},
-  {title:"Weekend plans",text:"Find community events and explore upcoming activities.",href:"/events/"},
-  {title:"Community spotlight",text:"Tell us about a local business, neighbor or volunteer worth recognizing.",href:"/contact/"},
-];
-const weekday = new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:zone}).format(new Date(now));
-const selected = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(weekday);
+const featured = featuredStories.filter(story => story.title && story.summary && story.href && story.updated).slice(0, 1);
 ---
 <section class="sj-brief" aria-label="West Covina Daily Brief" data-brief>
   <header class="brief-heading">
@@ -56,11 +47,15 @@ const selected = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(weekday);
       <small>Last checked {checkedDate.format(new Date(brief.cityAlerts.checkedAt))}</small>
       <a href={brief.cityAlerts.url}>Official City Alert Center</a>
     </article>
-    <article class="brief-tile reading">
-      <h3><span aria-hidden="true">◈</span> Today's editorial focus</h3>
-      {reading.map((item,i)=><div data-brief-feature={i} hidden={i!==selected}><strong>{item.title}</strong><p>{item.text}</p><a href={item.href}>Explore coverage</a></div>)}
-      <small>Rotating reading recommendation, not a newly reported story.</small>
-    </article>
+    {featured.map(story => (
+      <article class="brief-tile reading">
+        <h3>Featured reporting</h3>
+        <p class="brief-story-title"><a href={story.href}>{story.title}</a></p>
+        <p>{story.summary}</p>
+        <small>Story last updated {story.updated}</small>
+        <a href={story.href}>Read the story</a>
+      </article>
+    ))}
   </div>
   <div class="brief-links">
     <a href="/events/">Community events</a>
@@ -73,16 +68,12 @@ const selected = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(weekday);
 </section>
 <script>
   const zone="America/Los_Angeles";
-  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const dateFormat=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:zone});
-  const weekdayFormat=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:zone});
   function refreshBrief(){
     const now=Date.now(), today=new Date(now);
     for(const root of document.querySelectorAll<HTMLElement>("[data-brief]")){
       const date=root.querySelector("[data-brief-date]");
       if(date) date.textContent=dateFormat.format(today);
-      const day=days.indexOf(weekdayFormat.format(today));
-      for(const feature of root.querySelectorAll<HTMLElement>("[data-brief-feature]")) feature.hidden=Number(feature.dataset.briefFeature)!==day;
       for(const panel of root.querySelectorAll<HTMLElement>("[data-brief-source]")){
         const age=now-Date.parse(panel.dataset.checked||"");
         const fresh=panel.dataset.status==="ok"&&age>=-300000&&age<86400000;
@@ -118,6 +109,7 @@ const selected = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(weekday);
 .brief-tile{border:1px solid #364258;border-radius:10px;padding:1rem;background:#192438;min-width:0}
 .brief-tile h3{font-size:1rem;color:#f5c571;margin:0 0 .65rem}
 .brief-tile p,.brief-tile li{margin:.4rem 0;font-size:.94rem;line-height:1.45}
+.brief-story-title a{font-weight:800!important;font-size:1.08rem!important;line-height:1.35}
 .brief-tile ul{padding-left:1.2rem;margin:.25rem 0}
 .brief-tile small{display:block;color:#b9c2d1;margin-top:.6rem;font-size:.75rem}
 .sj-brief a:not(.brief-button){color:#9ec6ff;text-decoration:underline;text-underline-offset:3px;font-weight:650;font-size:.88rem}
