@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2027-01-01T14:57:52.303590+00:00",
+  "checkedAt": "2027-01-01T16:53:36.712Z",
   "weather": {
     "status": "ok",
-    "checkedAt": "2027-01-01T14:57:52.303590+00:00",
+    "checkedAt": "2027-01-01T16:53:36.712Z",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
         "name": "New Year's Day",
         "temperature": 63,
         "summary": "Rain",
-        "start": "2027-01-01T06:00:00-08:00",
+        "start": "2027-01-01T08:00:00-08:00",
         "end": "2027-01-01T18:00:00-08:00"
       },
       {
@@ -38,28 +38,24 @@
   },
   "weatherAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-01T14:57:52.303590+00:00",
+    "checkedAt": "2027-01-01T16:53:36.712Z",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
-        "title": "Severe Thunderstorm Warning",
-        "expires": "2027-01-01T08:00:00-08:00"
+        "title": "Flash Flood Warning",
+        "expires": "2027-01-01T11:00:00-08:00"
       },
       {
         "title": "Flash Flood Warning",
         "expires": "2027-01-01T10:00:00-08:00"
       },
       {
-        "title": "Wind Advisory",
-        "expires": "2027-01-01T14:00:00-08:00"
-      },
-      {
         "title": "Tornado Watch",
         "expires": "2027-01-01T12:00:00-08:00"
       },
       {
-        "title": "Flood Advisory",
-        "expires": "2027-01-01T08:45:00-08:00"
+        "title": "Wind Advisory",
+        "expires": "2027-01-01T14:00:00-08:00"
       },
       {
         "title": "Flood Watch",
