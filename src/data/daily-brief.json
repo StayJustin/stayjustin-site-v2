@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2027-01-02T02:41:58.164098+00:00",
+  "checkedAt": "2027-01-02T12:56:58.786360+00:00",
   "weather": {
     "status": "ok",
-    "checkedAt": "2027-01-02T02:41:58.164098+00:00",
+    "checkedAt": "2027-01-02T12:56:58.786360+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
     "items": [
       {
-        "name": "Tonight",
+        "name": "Overnight",
         "temperature": 42,
-        "summary": "Rain",
-        "start": "2027-01-01T18:00:00-08:00",
+        "summary": "Partly Cloudy",
+        "start": "2027-01-02T04:00:00-08:00",
         "end": "2027-01-02T06:00:00-08:00"
       },
       {
@@ -38,22 +38,13 @@
   },
   "weatherAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-02T02:41:58.164098+00:00",
+    "checkedAt": "2027-01-02T12:56:58.786360+00:00",
     "url": "https://forecast.weather.gov/MapClick.php?lat=34.0686&lon=-117.9390",
-    "items": [
-      {
-        "title": "Flash Flood Warning",
-        "expires": "2027-01-01T18:45:00-08:00"
-      },
-      {
-        "title": "Flood Watch",
-        "expires": "2027-01-02T04:00:00-08:00"
-      }
-    ]
+    "items": []
   },
   "cityAlerts": {
     "status": "ok",
-    "checkedAt": "2027-01-02T02:41:58.164098+00:00",
+    "checkedAt": "2027-01-02T12:56:58.786360+00:00",
     "url": "https://www.westcovina.gov/AlertCenter.aspx",
     "items": []
   }
