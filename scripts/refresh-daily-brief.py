@@ -2,6 +2,8 @@
 """Fetch bounded, official weather and City alerts. Never reuse stale data."""
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -30,9 +32,19 @@ def safe_url(url, hosts=HOSTS):
 def fetch(url):
     safe_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/geo+json, application/json, application/rss+xml, application/xml"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        safe_url(r.geturl())
-        raw = r.read(2_000_001)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                safe_url(r.geturl())
+                raw = r.read(2_000_001)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** (attempt + 1))
     if len(raw) > 2_000_000:
         raise ValueError("Source exceeded size limit")
     return raw

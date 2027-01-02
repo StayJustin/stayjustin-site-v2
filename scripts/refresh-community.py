@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch official city calendars. Publish only strictly allowlisted routine listings."""
-import json, re, sys, urllib.request
+import json, re, sys, time, urllib.request, urllib.error
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
@@ -33,10 +33,20 @@ def clean(raw):
 
 def fetch(url, accept="text/calendar"):
     req = urllib.request.Request(url, headers={"User-Agent": "StayJustIn community calendar refresh (https://www.stayjustin.com/contact/)", "Accept": accept})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        if response.geturl().split("?")[0] != url.split("?")[0]:
-            raise ValueError("unexpected redirect")
-        data = response.read(2_000_001)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as response:
+                if response.geturl().split("?")[0] != url.split("?")[0]:
+                    raise ValueError("unexpected redirect")
+                data = response.read(2_000_001)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** (attempt + 1))
     if len(data) > 2_000_000:
         raise ValueError("feed too large")
     return data.decode("utf-8-sig")
@@ -128,7 +138,21 @@ def refresh(now=None, fetcher=fetch):
     return {"schemaVersion": 1, "checkedAt": checked, "status": "ok" if success else "error", "sources": sources, "events": events}
 
 ATHENS = "https://athensservices.com/residential-services/west-covina/"
+ATHENS_FAQ = "https://athensservices.com/faq/"
 HOLIDAY_POLICY = "Holidays create a one-day delay in collection service. Athens Services observes the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Christmas Day If a holiday falls on a Saturday or Sunday, waste collection services will not be delayed."
+
+# Athens moved its provider-wide policy to this FAQ in its 2026 redesign.
+# The recycLA Memorial Day exception does not apply to West Covina.
+FAQ_WEEKDAY_POLICY = "Athens Services is closed in observance of the following federal holidays: New Year’s Day, Memorial Day (customers in the City of Los Angeles recycLA program will not have a delay in service on Memorial Day), Independence Day (4th of July), Labor Day, Thanksgiving, and Christmas Day. If one of these holidays fall on Monday to Friday, collection services will be delayed one day for the remainder of the week."
+FAQ_SUNDAY_POLICY = "If the holiday falls on a Sunday there will be no delay in service."
+
+def policy_text(raw):
+    # Exclude scripts/styles rather than accepting a policy hidden in old JS data.
+    value = re.sub(r"<(script|style)\b[^>]*>.*?</\1\s*>", " ", raw, flags=re.I | re.S)
+    return clean(value).replace("’", "'").replace("–", "-").replace("‑", "-")
+
+def contains_policy(raw, policy):
+    return policy_text(policy) in policy_text(raw)
 
 def holiday_dates(year):
     may = date(year,5,31)
@@ -143,26 +167,50 @@ def holiday_dates(year):
         ("Christmas Day", date(year,12,25)),
     ]
 
-def trash_notice(raw, now):
-    # A narrow, exact-policy match; if the provider changes its wording or list,
-    # withhold the derived reminder until reviewed. Never infer street-specific service.
-    if HOLIDAY_POLICY not in clean(raw):
-        raise ValueError("Athens holiday policy changed or unavailable")
+def trash_notice(raw, now, source=ATHENS):
+    # Never infer service for a holiday that the selected official policy does not cover.
+    if source == ATHENS:
+        if not contains_policy(raw, HOLIDAY_POLICY):
+            raise ValueError("West Covina policy changed or unavailable")
+        covered_days = range(7)
+    elif source == ATHENS_FAQ:
+        if not contains_policy(raw, FAQ_WEEKDAY_POLICY):
+            raise ValueError("Athens FAQ weekday policy changed or unavailable")
+        # The redesigned FAQ explicitly covers Monday-Friday and Sunday, but
+        # does not expressly address Saturday. Withhold Saturday reminders.
+        covered_days = range(5) if not contains_policy(raw, FAQ_SUNDAY_POLICY) else (0, 1, 2, 3, 4, 6)
+    else:
+        raise ValueError("Unrecognized policy source")
     today = now.astimezone(ZONE).date()
     result = []
     for year in (today.year-1,today.year,today.year+1):
         for name, holiday in holiday_dates(year):
             # Show from seven days before through the Sunday following the holiday.
             until = holiday + timedelta(days=6-holiday.weekday()+1)
-            if holiday-timedelta(days=7) <= today < until:
+            if holiday.weekday() in covered_days and holiday-timedelta(days=7) <= today < until:
                 result.append({"name":name,"date":holiday.isoformat(),"weekdayDelay":holiday.weekday()<5,"expires":datetime.combine(until,datetime.min.time(),tzinfo=ZONE).isoformat()})
     return result
 
 def refresh_trash(now, fetcher=lambda url: fetch(url, "text/html")):
     try:
-        return {"status":"ok","checkedAt":now.isoformat(),"url":ATHENS,"notices":trash_notice(fetcher(ATHENS),now)}
+        try:
+            local = fetcher(ATHENS)
+        except Exception as exc:
+            print(f"Athens city page: {type(exc).__name__}; checking official provider FAQ", file=sys.stderr)
+            local = ""
+        if contains_policy(local, HOLIDAY_POLICY):
+            source, notices = ATHENS, trash_notice(local, now)
+        else:
+            # If the local page actually states a changed holiday policy, do not
+            # silently substitute the general policy. Missing text is different.
+            local_text = policy_text(local)
+            if re.search(r"\bholiday schedule\b|\bholidays? (?:create|cause|will|fall|affect)\b|\bcollection (?:will|is) (?:be )?delayed\b", local_text, re.I):
+                raise ValueError("West Covina holiday policy needs review")
+            source = ATHENS_FAQ
+            notices = trash_notice(fetcher(source), now, source)
+        return {"status":"ok","checkedAt":now.isoformat(),"url":source,"notices":notices}
     except Exception as exc:
-        print(f"Athens holiday policy: {type(exc).__name__}",file=sys.stderr)
+        print(f"Athens holiday policy: {type(exc).__name__}: {exc}",file=sys.stderr)
         return {"status":"error","checkedAt":now.isoformat(),"url":ATHENS,"notices":[]}
 
 if __name__ == "__main__":

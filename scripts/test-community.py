@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from importlib.util import spec_from_file_location, module_from_spec
 from pathlib import Path
@@ -43,5 +45,33 @@ class Tests(unittest.TestCase):
     def test_trash_weekend(self):
         now = datetime(2027,7,3,20,tzinfo=timezone.utc)
         self.assertFalse(r.refresh_trash(now,lambda _:r.HOLIDAY_POLICY)["notices"][0]["weekdayDelay"])
+    def test_redesigned_city_page_falls_back_to_current_provider_faq(self):
+        now = datetime(2027,1,1,17,tzinfo=timezone.utc)
+        result = r.refresh_trash(now,lambda url:"<h1>West Covina Residential Services</h1>" if url==r.ATHENS else r.FAQ_WEEKDAY_POLICY+" "+r.FAQ_SUNDAY_POLICY)
+        self.assertEqual(result["status"],"ok")
+        self.assertEqual(result["url"],r.ATHENS_FAQ)
+        self.assertEqual(result["notices"][0]["date"],"2027-01-01")
+        self.assertTrue(result["notices"][0]["weekdayDelay"])
+    def test_changed_local_policy_is_not_overridden(self):
+        def fetch(url):
+            self.assertEqual(url,r.ATHENS)
+            return "<h2>Holiday Schedule</h2><p>All routes will run normally.</p>"
+        result = r.refresh_trash(NOW,fetch)
+        self.assertEqual(result["status"],"error")
+        self.assertEqual(result["notices"],[])
+    def test_faq_does_not_infer_saturday_policy(self):
+        now=datetime(2027,12,24,20,tzinfo=timezone.utc)
+        result=r.refresh_trash(now,lambda url:"West Covina" if url==r.ATHENS else r.FAQ_WEEKDAY_POLICY+" "+r.FAQ_SUNDAY_POLICY)
+        self.assertEqual(result["status"],"ok")
+        self.assertNotIn("Christmas Day",[n["name"] for n in result["notices"]])
+    def test_http_502_retry(self):
+        response=MagicMock()
+        response.__enter__.return_value=response
+        response.geturl.return_value=r.ATHENS
+        response.read.return_value=b"ok"
+        error=HTTPError(r.ATHENS,502,"Bad Gateway",None,None)
+        with patch.object(r.urllib.request,"urlopen",side_effect=[error,response]) as get, patch.object(r.time,"sleep"):
+            self.assertEqual(r.fetch(r.ATHENS,"text/html"),"ok")
+            self.assertEqual(get.call_count,2)
 if __name__ == "__main__":
     unittest.main()
